@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://ggefegngd8e1" path="res://3D/camera.fbx" id="1_2ka61"]
 [ext_resource type="Texture2D" uid="uid://btb1462q4dxr6" path="res://2D/architecture_restaurant_camera_de surveillance.drawio.png" id="2_8tk5q"]
 
-[node name="CameraPad" type="Node3D"]
+[node name="Pad" type="Node3D"]
 
 [node name="camera" parent="." instance=ExtResource("1_2ka61")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.225, 0, 0, 0)
@@ -11,3 +11,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.225, 0, 0, 0)
 [node name="Sprite3D" type="Sprite3D" parent="."]
 transform = Transform3D(-6.55671e-09, 0, 0.15, 0, 0.15, 0, -0.15, 0, -6.55671e-09, 0.0448145, -0.0762019, -0.365875)
 texture = ExtResource("2_8tk5q")
+
+[node name="Button" type="Button" parent="."]
+offset_left = 86.0
+offset_top = 56.0
+offset_right = 148.0
+offset_bottom = 148.0
+text = "CAM 1"
+
+[node name="Button" type="Button" parent="Button"]
+offset_left = 1.0
+offset_top = 130.0
+offset_right = 63.0
+offset_bottom = 222.0
+text = "CAM 2"

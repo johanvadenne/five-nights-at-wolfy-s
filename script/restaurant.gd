@@ -1,30 +1,43 @@
 extends Node3D
 
 @export var zone_camera_left_right := 4
-@export var max_rotation := 0.5
+@export var max_rotation := 0.35
 @export var rotation_speed := 1.0
-@export var zone_diplay_camera := 10
-
-@export var move_position_camera_pad_display_y := 1
-
-var rotate_camera_bool: bool = true
-var display_camera_pad_bool: bool = false
+@export var zone_display_camera := 10
+@export var move_pos_pad_display_y := 1
+@export var move_speed_pad_display_y := 5
 
 @onready var camera3d_player: Camera3D = $Camera3D_player
-@onready var camerapad: Node3D = $Camera3D_player
+@onready var pad: Node3D = $Camera3D_player/Pad
+
+# activation de fonction
+var func_rotate_camera_bool: bool = true
+
+# autre
+var zone_active_display_camera: bool = true
+var pad_is_visible: bool = false
+var pad_pos_y := -1.0
 
 func _ready():
-	camerapad.set_position(Vector3(0,-1,-0.537))
+	pad.set_position(Vector3(0,-1,-0.537))
 	pass
 
 func _process(delta):
 	rotate_camera(delta)
-	display_camera()
+	display_camera(delta)
+	init(delta)
+
+func init(delta):
+	# je ne peux pas bouger de gauche à droite si la tablette est activé
+	func_rotate_camera_bool = !pad_is_visible
+	
+	# mouvement de la tablette
+	pad.position.y = lerp(pad.position.y, pad_pos_y, move_speed_pad_display_y * delta)
 
 func rotate_camera(delta):
 	
-	if !rotate_camera_bool:
-		pass
+	if !func_rotate_camera_bool:
+		return
 	
 	# init
 	var mouse_pos = get_viewport().get_mouse_position().x
@@ -38,27 +51,36 @@ func rotate_camera(delta):
 		# print("GAUCHE - POSITION CAMERA: ", camera3d_player.rotation)
 	elif mouse_pos > camera_size-zone:
 		direction = -1.0
-		# print("DROITE - POSITION CAMERA: ", camera3d_player.rotation)
+		# print("DROITE - POSITION CAMERA: ", camera3d_player.rotation)move_position_pad_display_y
 	
 	# appliquer le mouvement de la camera
 	var new_rotation = camera3d_player.rotation.y + direction * rotation_speed * delta
 	camera3d_player.rotation.y = clamp(new_rotation, -max_rotation, max_rotation)
 
-func display_camera():
-	var mouse_pos = get_viewport().get_mouse_position().y
-	var camera_size = get_viewport().get_visible_rect().size.y
-	var zone = camera_size/zone_diplay_camera
-	var mouse_out
+
+func display_camera(delta):
 	
-	if mouse_pos < zone:
-		if display_camera_pad_bool:
-			display_camera_pad_bool != display_camera_pad_bool
-			camerapad.position.y += move_position_camera_pad_display_y
-			rotate_camera_bool = false
-			print("AFFICHE LA TABLETTE")
-		else:
-			display_camera_pad_bool != display_camera_pad_bool
-			camerapad.position.y += move_position_camera_pad_display_y
-			rotate_camera_bool = true
-			print("RETIRE LA TABLETTE")
-	else
+	var mouse_y = get_viewport().get_mouse_position().y
+	var screen_height = get_viewport().get_visible_rect().size.y
+	var trigger_zone = screen_height / zone_display_camera
+
+	if mouse_y <= screen_height - trigger_zone:
+		# souris hors zone → on réactive le trigger
+		zone_active_display_camera = true
+		return
+
+	# souris dans la zone
+	if not zone_active_display_camera:
+		return
+
+	toggle_pad()
+	zone_active_display_camera = false
+
+
+func toggle_pad():
+	if not pad_is_visible:
+		pad_pos_y += move_pos_pad_display_y
+	else:
+		pad_pos_y -= move_pos_pad_display_y
+
+	pad_is_visible = !pad_is_visible
