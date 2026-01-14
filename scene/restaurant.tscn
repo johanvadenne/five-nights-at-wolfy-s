@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://beqf7yps70vgr"]
+
+[ext_resource type="PackedScene" uid="uid://cf3knbp736jxp" path="res://3D/restaurant.fbx" id="1_34gxl"]
+[ext_resource type="Script" uid="uid://bieub7tvgedeh" path="res://script/restaurant.gd" id="1_rpdjg"]
+[ext_resource type="PackedScene" uid="uid://c01jx2cbls1ng" path="res://scene/camera_pad.tscn" id="3_b0mmx"]
+
+[node name="Restaurant" type="Node3D"]
+script = ExtResource("1_rpdjg")
+zone_camera_left_right = null
+max_rotation = null
+rotation_speed = null
+zone_diplay_camera = null
+move_position_camera_pad_display_y = null
+
+[node name="SpotLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0.74551, 1.81512, 9.39351)
+
+[node name="Camera3D_player" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.759451, 1.70224, 11.7351)
+
+[node name="CameraPad" parent="Camera3D_player" instance=ExtResource("3_b0mmx")]
+transform = Transform3D(-2.18557e-08, 0, -0.5, 0, 0.5, 0, 0.5, 0, -2.18557e-08, 0, 0, -0.537303)
+
+[node name="restaurant" parent="." instance=ExtResource("1_34gxl")]
