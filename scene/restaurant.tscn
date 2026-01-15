@@ -12,7 +12,8 @@
 [sub_resource type="ViewportTexture" id="ViewportTexture_bm66k"]
 viewport_path = NodePath("Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport")
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_bm66k"]
+[sub_resource type="BoxMesh" id="BoxMesh_nd5ki"]
+size = Vector3(1.995, 0.001, 2.145)
 
 [sub_resource type="BoxMesh" id="BoxMesh_pa824"]
 
@@ -89,13 +90,14 @@ transform = Transform3D(0.66942847, 0, -0.7428765, 0, 1, 0, 0.7428765, 0, 0.6694
 
 [node name="restaurant" parent="." instance=ExtResource("1_34gxl")]
 
-[node name="Interface" parent="." instance=ExtResource("4_bm66k")]
-visible = false
-
-[node name="Plafond" type="MeshInstance3D" parent="."]
+[node name="Plafond" type="MeshInstance3D" parent="restaurant"]
 transform = Transform3D(14.855, 0, 0, 0, 14.855, 0, 0, 0, 14.855, 0, 2.75, 0)
 visible = false
-mesh = SubResource("PlaneMesh_bm66k")
+mesh = SubResource("BoxMesh_nd5ki")
+skeleton = NodePath("../..")
+
+[node name="Interface" parent="." instance=ExtResource("4_bm66k")]
+visible = false
 
 [node name="robot" parent="." instance=ExtResource("5_3l3ff")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.10340278, 0.00790292, -12.194188)
@@ -140,21 +142,38 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5244937, 0, 9.194981)
 wait_time = 2.5
 autostart = true
 
-[node name="Porte_Gauche" parent="." instance=ExtResource("7_irome")]
+[node name="Left_Door" parent="." instance=ExtResource("7_irome")]
 transform = Transform3D(0.755, 0, 0, 0, 0.525, 0, 0, 0, 0.755, -2.5422184, 0.12638426, 9.16388)
-
-[node name="Node3D_door_button" type="Node3D" parent="."]
-transform = Transform3D(0.235, 0, 0, 0, 0.235, 0, 0, 0, 0.235, -2.3236685, 1.6956244, 10.248876)
 script = ExtResource("9_nd5ki")
 
-[node name="Button_porte_gauche" type="MeshInstance3D" parent="Node3D_door_button"]
+[node name="Right_Door" parent="." instance=ExtResource("7_irome")]
+transform = Transform3D(0.755, 0, 0, 0, 0.525, 0, 0, 0, 0.755, 4.0480375, 0.12638426, 9.16388)
+script = ExtResource("9_nd5ki")
+
+[node name="Node3D_door_button_left_door" type="Node3D" parent="."]
+transform = Transform3D(0.235, 0, 0, 0, 0.235, 0, 0, 0, 0.235, -2.3236685, 1.6956244, 10.248876)
+
+[node name="Button_porte_gauche" type="MeshInstance3D" parent="Node3D_door_button_left_door"]
 transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0, -4.7683716e-07, 0)
 mesh = SubResource("BoxMesh_pa824")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Node3D_door_button/Button_porte_gauche"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Node3D_door_button_left_door/Button_porte_gauche"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D_door_button/Button_porte_gauche/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D_door_button_left_door/Button_porte_gauche/StaticBody3D"]
 shape = SubResource("BoxShape3D_nd5ki")
 
-[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
-[connection signal="input_event" from="Node3D_door_button/Button_porte_gauche/StaticBody3D" to="Node3D_door_button" method="_on_static_body_3d_input_event" binds= [NodePath("../..")]]
+[node name="Node3D_door_button_right_door" type="Node3D" parent="."]
+transform = Transform3D(0.235, 0, 0, 0, 0.235, 0, 0, 0, 0.235, 3.874504, 1.6956244, 10.248876)
+
+[node name="Button_porte_right" type="MeshInstance3D" parent="Node3D_door_button_right_door"]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0, -4.7683716e-07, 0)
+mesh = SubResource("BoxMesh_pa824")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Node3D_door_button_right_door/Button_porte_right"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D_door_button_right_door/Button_porte_right/StaticBody3D"]
+shape = SubResource("BoxShape3D_nd5ki")
+
+[connection signal="timeout" from="Timer" to="robot" method="_on_timer_timeout"]
+[connection signal="input_event" from="Node3D_door_button_left_door/Button_porte_gauche/StaticBody3D" to="Left_Door" method="_on_static_body_3d_input_event"]
+[connection signal="input_event" from="Node3D_door_button_right_door/Button_porte_right/StaticBody3D" to="Right_Door" method="_on_static_body_3d_input_event"]

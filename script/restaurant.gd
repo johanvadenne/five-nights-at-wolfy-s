@@ -15,8 +15,7 @@ extends Node3D
 @onready var interface: Control = $Interface
 @onready var node3d_teleportation_point := $Node3D_TeleportationPoint
 @onready var robot_1 := $robot
-@onready var plafond := $Plafond
-
+@onready var plafond := $restaurant/Plafond
 
 
 # activation de fonction
@@ -36,21 +35,6 @@ var func_rotate_camera_bool: bool = true
 	$Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport/Camera3D_CAM10
 ]
 
-# chemin
-@onready var paths := { "Markers": {
-	$Node3D_TeleportationPoint/Scene : [$Node3D_TeleportationPoint/SDJ, $Node3D_TeleportationPoint/SAM, $Node3D_TeleportationPoint/Entree], 
-	$Node3D_TeleportationPoint/SDJ : [$Node3D_TeleportationPoint/SAM], 
-	$Node3D_TeleportationPoint/SAM : [$Node3D_TeleportationPoint/Scene, $Node3D_TeleportationPoint/SDJ, $Node3D_TeleportationPoint/Entree, $Node3D_TeleportationPoint/Cuisine, $Node3D_TeleportationPoint/C1], 
-	$Node3D_TeleportationPoint/Entree : [$Node3D_TeleportationPoint/Scene, $Node3D_TeleportationPoint/SAM], 
-	$Node3D_TeleportationPoint/CF : [$Node3D_TeleportationPoint/Cuisine], 
-	$Node3D_TeleportationPoint/Cuisine : [$Node3D_TeleportationPoint/SAM, $Node3D_TeleportationPoint/CF, $Node3D_TeleportationPoint/C1], 
-	$Node3D_TeleportationPoint/C1 : [$Node3D_TeleportationPoint/SAM, $Node3D_TeleportationPoint/Cuisine, $Node3D_TeleportationPoint/C2, $Node3D_TeleportationPoint/PG], 
-	$Node3D_TeleportationPoint/C2 : [$Node3D_TeleportationPoint/C1, $Node3D_TeleportationPoint/PD], 
-	$Node3D_TeleportationPoint/PD : [$Node3D_TeleportationPoint/C2, $Node3D_TeleportationPoint/BDS], 
-	$Node3D_TeleportationPoint/BDS : [$Node3D_TeleportationPoint/PD, $Node3D_TeleportationPoint/PG], 
-	$Node3D_TeleportationPoint/PG : [$Node3D_TeleportationPoint/C1, $Node3D_TeleportationPoint/BDS]
-	}
-}
 
 # autre
 var zone_active_display_camera: bool = true
@@ -60,7 +44,6 @@ var pad_pos_y := -1.0
 func _ready():
 	interface.camera_selected.connect(_on_camera_selected)
 	pad.set_position(Vector3(0,-1,-0.6)) # position tablette
-	init_placement_robot()
 	plafond.visible = true
 	
 	# init des caméras
@@ -140,14 +123,3 @@ func _on_camera_selected(id: int):
 		cam.current = false
 	cameras[id].current = true
 	print(id)
-
-func init_placement_robot():
-	robot_1.Marker = $Node3D_TeleportationPoint/Scene
-	robot_1.global_position = robot_1.global_position
-
-func _on_timer_timeout() -> void:
-	
-	var point: Marker3D = paths["Markers"][robot_1.Marker].pick_random()
-	
-	robot_1.global_position = point.global_position
-	robot_1.Marker = point
