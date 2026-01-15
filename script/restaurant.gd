@@ -51,6 +51,8 @@ func _ready():
 		camera.current = false
 	cameras[on_ready_id_camera_actif].current = true
 	
+	shutdown_light_camera()
+	
 	pass
 
 func _process(delta):
@@ -119,7 +121,15 @@ func toggle_pad():
 	
 
 func _on_camera_selected(id: int):
+	shutdown_light_camera()
 	for cam in cameras:
 		cam.current = false
 	cameras[id].current = true
-	print(id)
+	var light : OmniLight3D = cameras[id].get_child(0)
+	light.visible = true
+
+func shutdown_light_camera():
+	# init des caméras
+	for camera: Camera3D in cameras:
+		var light : OmniLight3D = camera.get_child(0)
+		light.visible = false

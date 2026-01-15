@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bbr5lk7weuqwi" path="res://3D/robot.fbx" id="5_3l3ff"]
 [ext_resource type="Script" uid="uid://b4d6vfdcb6tvf" path="res://script/robot.gd" id="6_laarl"]
 [ext_resource type="PackedScene" uid="uid://d4kxlkb26uaqt" path="res://3D/porte_grille.fbx" id="7_irome"]
-[ext_resource type="Script" uid="uid://c46lq87jkuuhw" path="res://script/node_3d_door_button.gd" id="9_nd5ki"]
+[ext_resource type="Script" uid="uid://c46lq87jkuuhw" path="res://script/door_button.gd" id="9_nd5ki"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_bm66k"]
 viewport_path = NodePath("Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport")
