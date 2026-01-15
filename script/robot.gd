@@ -47,13 +47,14 @@ func _on_timer_timeout() -> void:
 	
 	for i in path_choose.size():
 		print(path_choose[i] == $"../Node3D_TeleportationPoint/PG", !$"../Left_Door".Open)
-		if path_choose[i] == $"../Node3D_TeleportationPoint/PG" and !$"../Left_Door".Open:
+		if (path_choose[i] == $"../Node3D_TeleportationPoint/PG" and !$"../Left_Door".Open) or (path_choose[i] == $"../Node3D_TeleportationPoint/PD" and !$"../Right_Door".Open):
 			return
 		elif path_choose[i] == Marker:
 			point = path_choose[i+1]
 			break
 	
 	global_position = point.global_position
+	rotation = point.rotation
 	Marker = point
 
 func generate_paths(current: Marker3D,target: Marker3D,visited: Array[Marker3D]):
