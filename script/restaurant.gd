@@ -5,7 +5,7 @@ extends Node3D
 @export var rotation_speed := 1.0
 @export var zone_display_camera := 10
 @export var move_pos_pad_display_y := 1
-@export var move_speed_pad_display_y := 10
+@export var move_speed_pad_display_y := 15
 @export var on_ready_id_camera_actif := 0
 
 @onready var camera3d_player: Camera3D = $Camera3D_player
@@ -21,7 +21,15 @@ var func_rotate_camera_bool: bool = true
 # Caméra
 @onready var cameras := [
 	$Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport/Camera3D_CAM1, 
-	$Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport/Camera3D_CAM2
+	$Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport/Camera3D_CAM2, 
+	$Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport/Camera3D_CAM3, 
+	$Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport/Camera3D_CAM4, 
+	$Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport/Camera3D_CAM5, 
+	$Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport/Camera3D_CAM6, 
+	$Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport/Camera3D_CAM7, 
+	$Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport/Camera3D_CAM8, 
+	$Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport/Camera3D_CAM9, 
+	$Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport/Camera3D_CAM10
 ]
 
 # autre
@@ -31,7 +39,7 @@ var pad_pos_y := -1.0
 
 func _ready():
 	interface.camera_selected.connect(_on_camera_selected)
-	pad.set_position(Vector3(0,-1,-0.537)) # position tablette
+	pad.set_position(Vector3(0,-1,-0.6)) # position tablette
 	
 	# init des caméras
 	for camera: Camera3D in cameras:

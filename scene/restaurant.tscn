@@ -14,11 +14,41 @@ script = ExtResource("1_rpdjg")
 [node name="SpotLight3D" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0.74551, 1.81512, 9.39351)
 
+[node name="SpotLight3D2" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 5.6526985, 1.81512, 9.39351)
+
+[node name="SpotLight3D3" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, -4.9121857, 1.81512, 9.39351)
+
+[node name="SpotLight3D4" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, -4.9121857, 1.81512, 2.0186682)
+
+[node name="SpotLight3D6" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, -9.317291, 1.81512, 2.0186682)
+
+[node name="SpotLight3D7" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, -12.188036, 1.81512, 2.0186682)
+
+[node name="SpotLight3D8" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, -9.267796, 1.81512, -9.612793)
+
+[node name="SpotLight3D9" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 2.611143, 1.81512, -9.612793)
+
+[node name="SpotLight3D10" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, -2.6353889, 1.81512, -4.26727)
+
+[node name="SpotLight3D11" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 8.847586, 1.81512, -4.26727)
+
+[node name="SpotLight3D5" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 5.976841, 1.81512, 5.1368904)
+
 [node name="Camera3D_player" type="Camera3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.759451, 1.70224, 11.7351)
 
 [node name="Pad_3D" parent="Camera3D_player" instance=ExtResource("2_bm66k")]
-transform = Transform3D(-2.18557e-08, 0, -0.613, 0, 0.5, 0, 0.5, 0, -2.67951e-08, 0, 0, -0.537)
+transform = Transform3D(-2.18557e-08, 0, -0.613, 0, 0.5, 0, 0.5, 0, -2.67951e-08, 0, 0, -0.7)
 
 [node name="Sprite3D_Camera" type="Sprite3D" parent="Camera3D_player/Pad_3D"]
 transform = Transform3D(-2.07629e-08, 0, 0.205, 0, 0.255, 0, -0.387755, 0, -7.31497e-09, 0.0448875, 0, 0)
@@ -27,10 +57,34 @@ texture = SubResource("ViewportTexture_bm66k")
 [node name="SubViewport" type="SubViewport" parent="Camera3D_player/Pad_3D/Sprite3D_Camera"]
 
 [node name="Camera3D_CAM1" type="Camera3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport"]
-transform = Transform3D(-0.456166, 0, 0.889895, 0, 1, 0, -0.889895, 0, -0.456166, 5.57331, 1.41766, 8.73228)
+transform = Transform3D(0.95129335, 0, -0.3082871, 0, 1, 0, 0.3082871, 0, 0.95129335, 4.663789, 1.41766, 11.388071)
 
 [node name="Camera3D_CAM2" type="Camera3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport"]
-transform = Transform3D(-0.583825, 0, -0.81188, 0, 1, 0, 0.81188, 0, -0.583825, -3.81332, 1.22231, 8.11157)
+transform = Transform3D(0.99727213, 0, 0.073812366, 0, 1, 0, -0.073812366, 0, 0.99727213, -3.158468, 1.22231, 11.2766905)
+
+[node name="Camera3D_CAM3" type="Camera3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport"]
+transform = Transform3D(0.6807844, 0, -0.73248386, 0, 1, 0, 0.73248386, 0, 0.6807844, 3.5091562, 1.41766, 6.8272724)
+
+[node name="Camera3D_CAM4" type="Camera3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport"]
+transform = Transform3D(0.64889085, 0, 0.7608815, 0, 1, 0, -0.7608815, 0, 0.64889085, -1.3699446, 1.41766, 6.8272724)
+
+[node name="Camera3D_CAM5" type="Camera3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport"]
+transform = Transform3D(0.9551287, 0, 0.29619104, 0, 1, 0, -0.29619104, 0, 0.9551287, -7.160926, 1.41766, 5.045433)
+
+[node name="Camera3D_CAM6" type="Camera3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport"]
+transform = Transform3D(0.8284909, 0, 0.5600025, 0, 1, 0, -0.5600025, 0, 0.8284909, -10.8236, 1.41766, 3.1646008)
+
+[node name="Camera3D_CAM7" type="Camera3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport"]
+transform = Transform3D(0.2504481, 0, 0.96813005, 0, 1, 0, -0.96813005, 0, 0.2504481, -6.9134493, 1.41766, -8.565853)
+
+[node name="Camera3D_CAM8" type="Camera3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport"]
+transform = Transform3D(0.6621236, 0, 0.7493947, 0, 1, 0, -0.7493947, 0, 0.6621236, 5.4109488, 1.41766, -3.269825)
+
+[node name="Camera3D_CAM9" type="Camera3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport"]
+transform = Transform3D(-0.9560594, 0, 0.29317322, 0, 1, 0, -0.29317322, 0, -0.9560594, 11.498904, 1.41766, -12.129535)
+
+[node name="Camera3D_CAM10" type="Camera3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport"]
+transform = Transform3D(0.66942847, 0, -0.7428765, 0, 1, 0, 0.7428765, 0, 0.66942847, -2.310357, 1.41766, -9.258791)
 
 [node name="restaurant" parent="." instance=ExtResource("1_34gxl")]
 

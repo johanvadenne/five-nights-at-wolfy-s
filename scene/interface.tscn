@@ -17,8 +17,8 @@ grow_vertical = 2
 script = ExtResource("1_bf661")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(868.182, 391.5)
-scale = Vector2(0.661383, 0.661383)
+position = Vector2(831.4322, 366.50006)
+scale = Vector2(0.56505316, 0.58933705)
 texture = ExtResource("1_i8sso")
 
 [node name="CAM1" type="Button" parent="Sprite2D"]
@@ -35,5 +35,69 @@ offset_right = 243.602
 offset_bottom = 332.057
 text = "CAM 2"
 
+[node name="CAM3" type="Button" parent="Sprite2D"]
+offset_left = 82.41312
+offset_top = 173.9241
+offset_right = 153.41312
+offset_bottom = 215.9241
+text = "CAM 3"
+
+[node name="CAM4" type="Button" parent="Sprite2D"]
+offset_left = -62.705917
+offset_top = 173.9241
+offset_right = 7.2940826
+offset_bottom = 214.9241
+text = "CAM 4"
+
+[node name="CAM5" type="Button" parent="Sprite2D"]
+offset_left = -246.75943
+offset_top = 158.65271
+offset_right = -175.75943
+offset_bottom = 200.65271
+text = "CAM 5"
+
+[node name="CAM6" type="Button" parent="Sprite2D"]
+offset_left = -365.3323
+offset_top = 92.47666
+offset_right = -295.3323
+offset_bottom = 133.47665
+text = "CAM 6"
+
+[node name="CAM7" type="Button" parent="Sprite2D"]
+offset_left = 112.49878
+offset_top = -56.84366
+offset_right = 183.49878
+offset_bottom = -14.843658
+text = "CAM 7"
+
+[node name="CAM8" type="Button" parent="Sprite2D"]
+offset_left = -244.98964
+offset_top = -229.9195
+offset_right = -174.98964
+offset_bottom = -188.9195
+text = "CAM 8"
+
+[node name="CAM9" type="Button" parent="Sprite2D"]
+offset_left = 291.243
+offset_top = -316.4574
+offset_right = 362.243
+offset_bottom = -274.4574
+text = "CAM 9"
+
+[node name="CAM10" type="Button" parent="Sprite2D"]
+offset_left = -119.33775
+offset_top = -248.58453
+offset_right = -49.337753
+offset_bottom = -207.58453
+text = "CAM 10"
+
 [connection signal="pressed" from="Sprite2D/CAM1" to="." method="_pressed" binds= [0]]
 [connection signal="pressed" from="Sprite2D/CAM2" to="." method="_pressed" binds= [1]]
+[connection signal="pressed" from="Sprite2D/CAM3" to="." method="_pressed" binds= [2]]
+[connection signal="pressed" from="Sprite2D/CAM4" to="." method="_pressed" binds= [3]]
+[connection signal="pressed" from="Sprite2D/CAM5" to="." method="_pressed" binds= [4]]
+[connection signal="pressed" from="Sprite2D/CAM6" to="." method="_pressed" binds= [5]]
+[connection signal="pressed" from="Sprite2D/CAM7" to="." method="_pressed" binds= [6]]
+[connection signal="pressed" from="Sprite2D/CAM8" to="." method="_pressed" binds= [7]]
+[connection signal="pressed" from="Sprite2D/CAM9" to="." method="_pressed" binds= [8]]
+[connection signal="pressed" from="Sprite2D/CAM10" to="." method="_pressed" binds= [9]]
