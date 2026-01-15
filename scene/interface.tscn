@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://dvnmbypg4gw4o"]
 
-[ext_resource type="Script" uid="uid://bl3lwb0jwuspt" path="res://scene/interface.gd" id="1_bf661"]
+[ext_resource type="Script" uid="uid://bl3lwb0jwuspt" path="res://script/interface.gd" id="1_bf661"]
 [ext_resource type="Texture2D" uid="uid://btb1462q4dxr6" path="res://2D/architecture_restaurant_camera_de surveillance.drawio.png" id="1_i8sso"]
 
 [node name="Interface" type="Control"]
@@ -22,17 +22,17 @@ scale = Vector2(0.56505316, 0.58933705)
 texture = ExtResource("1_i8sso")
 
 [node name="CAM1" type="Button" parent="Sprite2D"]
-offset_left = -137.866
-offset_top = 291.057
-offset_right = -66.866
-offset_bottom = 333.057
+offset_left = 174.43985
+offset_top = 292.7017
+offset_right = 245.43985
+offset_bottom = 334.7017
 text = "CAM 1"
 
 [node name="CAM2" type="Button" parent="Sprite2D"]
-offset_left = 173.602
-offset_top = 291.057
-offset_right = 243.602
-offset_bottom = 332.057
+offset_left = -129.95622
+offset_top = 292.70163
+offset_right = -59.956223
+offset_bottom = 333.70163
 text = "CAM 2"
 
 [node name="CAM3" type="Button" parent="Sprite2D"]
@@ -64,17 +64,17 @@ offset_bottom = 133.47665
 text = "CAM 6"
 
 [node name="CAM7" type="Button" parent="Sprite2D"]
-offset_left = 112.49878
-offset_top = -56.84366
-offset_right = 183.49878
-offset_bottom = -14.843658
+offset_left = -252.06866
+offset_top = -235.00995
+offset_right = -181.06866
+offset_bottom = -193.00995
 text = "CAM 7"
 
 [node name="CAM8" type="Button" parent="Sprite2D"]
-offset_left = -244.98964
-offset_top = -229.9195
-offset_right = -174.98964
-offset_bottom = -188.9195
+offset_left = 117.80806
+offset_top = -48.35954
+offset_right = 187.80806
+offset_bottom = -7.359539
 text = "CAM 8"
 
 [node name="CAM9" type="Button" parent="Sprite2D"]

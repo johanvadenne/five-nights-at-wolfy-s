@@ -13,6 +13,8 @@ extends Node3D
 @onready var sprite3d_camera: Sprite3D = $Camera3D_player/Pad/Sprite3D_Camera
 @onready var subviewport: SubViewport = $Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport
 @onready var interface: Control = $Interface
+@onready var node3d_teleportation_point := $Node3D_TeleportationPoint
+@onready var teleport_points := node3d_teleportation_point.get_children()
 
 
 # activation de fonction
@@ -31,6 +33,9 @@ var func_rotate_camera_bool: bool = true
 	$Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport/Camera3D_CAM9, 
 	$Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport/Camera3D_CAM10
 ]
+
+# robot
+@onready var robot_1 := $robot
 
 # autre
 var zone_active_display_camera: bool = true
@@ -118,3 +123,8 @@ func _on_camera_selected(id: int):
 		cam.current = false
 	cameras[id].current = true
 	print(id)
+
+
+func _on_timer_timeout() -> void:
+	var point: Marker3D = teleport_points.pick_random()
+	robot_1.global_position = point.global_position
