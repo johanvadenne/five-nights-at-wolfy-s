@@ -1,15 +1,22 @@
-[gd_scene load_steps=8 format=3 uid="uid://beqf7yps70vgr"]
+[gd_scene load_steps=13 format=3 uid="uid://beqf7yps70vgr"]
 
 [ext_resource type="PackedScene" uid="uid://cf3knbp736jxp" path="res://3D/restaurant.fbx" id="1_34gxl"]
 [ext_resource type="Script" uid="uid://bieub7tvgedeh" path="res://script/restaurant.gd" id="1_rpdjg"]
 [ext_resource type="PackedScene" uid="uid://ggefegngd8e1" path="res://3D/camera.fbx" id="2_bm66k"]
 [ext_resource type="PackedScene" uid="uid://dvnmbypg4gw4o" path="res://scene/interface.tscn" id="4_bm66k"]
 [ext_resource type="PackedScene" uid="uid://bbr5lk7weuqwi" path="res://3D/robot.fbx" id="5_3l3ff"]
+[ext_resource type="Script" uid="uid://b4d6vfdcb6tvf" path="res://script/robot.gd" id="6_laarl"]
+[ext_resource type="PackedScene" uid="uid://d4kxlkb26uaqt" path="res://3D/porte_grille.fbx" id="7_irome"]
+[ext_resource type="Script" uid="uid://c46lq87jkuuhw" path="res://script/node_3d_door_button.gd" id="9_nd5ki"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_bm66k"]
 viewport_path = NodePath("Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_bm66k"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_pa824"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nd5ki"]
 
 [node name="Restaurant" type="Node3D"]
 script = ExtResource("1_rpdjg")
@@ -53,17 +60,27 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06439781, 0, -2.4360719)
 [node name="Camera3D_CAM5" type="Camera3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport"]
 transform = Transform3D(0.9551287, 0, 0.29619104, 0, 1, 0, -0.29619104, 0, 0.9551287, -7.160926, 1.41766, 5.045433)
 
+[node name="OmniLight3D" type="OmniLight3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport/Camera3D_CAM5"]
+
 [node name="Camera3D_CAM6" type="Camera3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport"]
 transform = Transform3D(0.8284909, 0, 0.5600025, 0, 1, 0, -0.5600025, 0, 0.8284909, -10.8236, 1.41766, 3.1646008)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport/Camera3D_CAM6"]
 
 [node name="Camera3D_CAM7" type="Camera3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport"]
 transform = Transform3D(0.2504481, 0, 0.96813005, 0, 1, 0, -0.96813005, 0, 0.2504481, -6.9134493, 1.41766, -8.565853)
 
+[node name="OmniLight3D" type="OmniLight3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport/Camera3D_CAM7"]
+
 [node name="Camera3D_CAM8" type="Camera3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport"]
 transform = Transform3D(0.6621236, 0, 0.7493947, 0, 1, 0, -0.7493947, 0, 0.6621236, 5.4109488, 1.41766, -3.269825)
 
+[node name="OmniLight3D" type="OmniLight3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport/Camera3D_CAM8"]
+
 [node name="Camera3D_CAM9" type="Camera3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport"]
 transform = Transform3D(-0.9560594, 0, 0.29317322, 0, 1, 0, -0.29317322, 0, -0.9560594, 11.498904, 1.41766, -12.129535)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport/Camera3D_CAM9"]
 
 [node name="Camera3D_CAM10" type="Camera3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport"]
 transform = Transform3D(0.66942847, 0, -0.7428765, 0, 1, 0, 0.7428765, 0, 0.66942847, -2.310357, 1.41766, -9.258791)
@@ -75,51 +92,69 @@ transform = Transform3D(0.66942847, 0, -0.7428765, 0, 1, 0, 0.7428765, 0, 0.6694
 [node name="Interface" parent="." instance=ExtResource("4_bm66k")]
 visible = false
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+[node name="Plafond" type="MeshInstance3D" parent="."]
 transform = Transform3D(14.855, 0, 0, 0, 14.855, 0, 0, 0, 14.855, 0, 2.75, 0)
 visible = false
 mesh = SubResource("PlaneMesh_bm66k")
 
 [node name="robot" parent="." instance=ExtResource("5_3l3ff")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.10340278, 0.00790292, -12.194188)
+script = ExtResource("6_laarl")
 
 [node name="Node3D_TeleportationPoint" type="Node3D" parent="."]
 
-[node name="Marker3D" type="Marker3D" parent="Node3D_TeleportationPoint"]
+[node name="Scene" type="Marker3D" parent="Node3D_TeleportationPoint"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07234979, 0, -12.078427)
 
-[node name="Marker3D2" type="Marker3D" parent="Node3D_TeleportationPoint"]
+[node name="SDJ" type="Marker3D" parent="Node3D_TeleportationPoint"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.501297, 0, -9.676743)
 
-[node name="Marker3D3" type="Marker3D" parent="Node3D_TeleportationPoint"]
+[node name="SAM" type="Marker3D" parent="Node3D_TeleportationPoint"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.265049, 0, -4.935753)
 
-[node name="Marker3D4" type="Marker3D" parent="Node3D_TeleportationPoint"]
+[node name="Entree" type="Marker3D" parent="Node3D_TeleportationPoint"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.502205, 0, -9.264086)
 
-[node name="Marker3D5" type="Marker3D" parent="Node3D_TeleportationPoint"]
+[node name="CF" type="Marker3D" parent="Node3D_TeleportationPoint"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.56307, 0, 0.6231842)
 
-[node name="Marker3D6" type="Marker3D" parent="Node3D_TeleportationPoint"]
+[node name="Cuisine" type="Marker3D" parent="Node3D_TeleportationPoint"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.149868, 0, 0.6231842)
 
-[node name="Marker3D7" type="Marker3D" parent="Node3D_TeleportationPoint"]
+[node name="C1" type="Marker3D" parent="Node3D_TeleportationPoint"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1370087, 0, 3.4663043)
 
-[node name="Marker3D8" type="Marker3D" parent="Node3D_TeleportationPoint"]
+[node name="C2" type="Marker3D" parent="Node3D_TeleportationPoint"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7022514, 0, 4.5696054)
 
-[node name="Marker3D9" type="Marker3D" parent="Node3D_TeleportationPoint"]
+[node name="PD" type="Marker3D" parent="Node3D_TeleportationPoint"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.344343, 0, 9.194981)
 
-[node name="Marker3D10" type="Marker3D" parent="Node3D_TeleportationPoint"]
+[node name="BDS" type="Marker3D" parent="Node3D_TeleportationPoint"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7614045, 0, 9.194981)
 
-[node name="Marker3D11" type="Marker3D" parent="Node3D_TeleportationPoint"]
+[node name="PG" type="Marker3D" parent="Node3D_TeleportationPoint"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5244937, 0, 9.194981)
 
 [node name="Timer" type="Timer" parent="."]
-wait_time = 10.0
+wait_time = 2.5
 autostart = true
 
+[node name="Porte_Gauche" parent="." instance=ExtResource("7_irome")]
+transform = Transform3D(0.755, 0, 0, 0, 0.525, 0, 0, 0, 0.755, -2.5422184, 0.12638426, 9.16388)
+
+[node name="Node3D_door_button" type="Node3D" parent="."]
+transform = Transform3D(0.235, 0, 0, 0, 0.235, 0, 0, 0, 0.235, -2.3236685, 1.6956244, 10.248876)
+script = ExtResource("9_nd5ki")
+
+[node name="Button_porte_gauche" type="MeshInstance3D" parent="Node3D_door_button"]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0, -4.7683716e-07, 0)
+mesh = SubResource("BoxMesh_pa824")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Node3D_door_button/Button_porte_gauche"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D_door_button/Button_porte_gauche/StaticBody3D"]
+shape = SubResource("BoxShape3D_nd5ki")
+
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="input_event" from="Node3D_door_button/Button_porte_gauche/StaticBody3D" to="Node3D_door_button" method="_on_static_body_3d_input_event" binds= [NodePath("../..")]]
