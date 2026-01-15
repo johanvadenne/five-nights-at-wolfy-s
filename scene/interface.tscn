@@ -1,0 +1,39 @@
+[gd_scene load_steps=3 format=3 uid="uid://dvnmbypg4gw4o"]
+
+[ext_resource type="Script" uid="uid://bl3lwb0jwuspt" path="res://scene/interface.gd" id="1_bf661"]
+[ext_resource type="Texture2D" uid="uid://btb1462q4dxr6" path="res://2D/architecture_restaurant_camera_de surveillance.drawio.png" id="1_i8sso"]
+
+[node name="Interface" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -50.0
+offset_top = -38.0
+offset_right = -50.0
+offset_bottom = -38.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bf661")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(868.182, 391.5)
+scale = Vector2(0.661383, 0.661383)
+texture = ExtResource("1_i8sso")
+
+[node name="CAM1" type="Button" parent="Sprite2D"]
+offset_left = -137.866
+offset_top = 291.057
+offset_right = -66.866
+offset_bottom = 333.057
+text = "CAM 1"
+
+[node name="CAM2" type="Button" parent="Sprite2D"]
+offset_left = 173.602
+offset_top = 291.057
+offset_right = 243.602
+offset_bottom = 332.057
+text = "CAM 2"
+
+[connection signal="pressed" from="Sprite2D/CAM1" to="." method="_pressed" binds= [0]]
+[connection signal="pressed" from="Sprite2D/CAM2" to="." method="_pressed" binds= [1]]

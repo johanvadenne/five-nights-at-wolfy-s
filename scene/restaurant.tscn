@@ -1,11 +1,12 @@
-[gd_scene load_steps=5 format=3 uid="uid://beqf7yps70vgr"]
+[gd_scene load_steps=6 format=3 uid="uid://beqf7yps70vgr"]
 
 [ext_resource type="PackedScene" uid="uid://cf3knbp736jxp" path="res://3D/restaurant.fbx" id="1_34gxl"]
 [ext_resource type="Script" uid="uid://bieub7tvgedeh" path="res://script/restaurant.gd" id="1_rpdjg"]
-[ext_resource type="PackedScene" uid="uid://c01jx2cbls1ng" path="res://scene/pad.tscn" id="3_b0mmx"]
+[ext_resource type="PackedScene" uid="uid://ggefegngd8e1" path="res://3D/camera.fbx" id="2_bm66k"]
+[ext_resource type="PackedScene" uid="uid://dvnmbypg4gw4o" path="res://scene/interface.tscn" id="4_bm66k"]
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_b0mmx"]
-viewport_path = NodePath("SubViewport")
+[sub_resource type="ViewportTexture" id="ViewportTexture_bm66k"]
+viewport_path = NodePath("Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport")
 
 [node name="Restaurant" type="Node3D"]
 script = ExtResource("1_rpdjg")
@@ -16,16 +17,22 @@ transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0.7455
 [node name="Camera3D_player" type="Camera3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.759451, 1.70224, 11.7351)
 
-[node name="Pad" parent="Camera3D_player" instance=ExtResource("3_b0mmx")]
-transform = Transform3D(-2.18557e-08, 0, -0.5, 0, 0.5, 0, 0.5, 0, -2.18557e-08, 0, 0, -0.537303)
+[node name="Pad_3D" parent="Camera3D_player" instance=ExtResource("2_bm66k")]
+transform = Transform3D(-2.18557e-08, 0, -0.613, 0, 0.5, 0, 0.5, 0, -2.67951e-08, 0, 0, -0.537)
+
+[node name="Sprite3D_Camera" type="Sprite3D" parent="Camera3D_player/Pad_3D"]
+transform = Transform3D(-2.07629e-08, 0, 0.205, 0, 0.255, 0, -0.387755, 0, -7.31497e-09, 0.0448875, 0, 0)
+texture = SubResource("ViewportTexture_bm66k")
+
+[node name="SubViewport" type="SubViewport" parent="Camera3D_player/Pad_3D/Sprite3D_Camera"]
+
+[node name="Camera3D_CAM1" type="Camera3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport"]
+transform = Transform3D(-0.456166, 0, 0.889895, 0, 1, 0, -0.889895, 0, -0.456166, 5.57331, 1.41766, 8.73228)
+
+[node name="Camera3D_CAM2" type="Camera3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport"]
+transform = Transform3D(-0.583825, 0, -0.81188, 0, 1, 0, 0.81188, 0, -0.583825, -3.81332, 1.22231, 8.11157)
 
 [node name="restaurant" parent="." instance=ExtResource("1_34gxl")]
 
-[node name="SubViewport" type="SubViewport" parent="."]
-
-[node name="Camera3D_CAM1" type="Camera3D" parent="SubViewport"]
-transform = Transform3D(-0.456166, 0, 0.889895, 0, 1, 0, -0.889895, 0, -0.456166, 5.57331, 1.41766, 8.73228)
-
-[node name="Sprite3D" type="Sprite3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.31325, 9.31503)
-texture = SubResource("ViewportTexture_b0mmx")
+[node name="Interface" parent="." instance=ExtResource("4_bm66k")]
+visible = false

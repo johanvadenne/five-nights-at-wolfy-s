@@ -5,13 +5,24 @@ extends Node3D
 @export var rotation_speed := 1.0
 @export var zone_display_camera := 10
 @export var move_pos_pad_display_y := 1
-@export var move_speed_pad_display_y := 5
+@export var move_speed_pad_display_y := 10
+@export var on_ready_id_camera_actif := 0
 
 @onready var camera3d_player: Camera3D = $Camera3D_player
-@onready var pad: Node3D = $Camera3D_player/Pad
+@onready var pad: Node3D = $Camera3D_player/Pad_3D
+@onready var sprite3d_camera: Sprite3D = $Camera3D_player/Pad/Sprite3D_Camera
+@onready var subviewport: SubViewport = $Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport
+@onready var interface: Control = $Interface
+
 
 # activation de fonction
 var func_rotate_camera_bool: bool = true
+
+# Caméra
+@onready var cameras := [
+	$Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport/Camera3D_CAM1, 
+	$Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport/Camera3D_CAM2
+]
 
 # autre
 var zone_active_display_camera: bool = true
@@ -19,7 +30,14 @@ var pad_is_visible: bool = false
 var pad_pos_y := -1.0
 
 func _ready():
-	pad.set_position(Vector3(0,-1,-0.537))
+	interface.camera_selected.connect(_on_camera_selected)
+	pad.set_position(Vector3(0,-1,-0.537)) # position tablette
+	
+	# init des caméras
+	for camera: Camera3D in cameras:
+		camera.current = false
+	cameras[on_ready_id_camera_actif].current = true
+	
 	pass
 
 func _process(delta):
@@ -84,3 +102,11 @@ func toggle_pad():
 		pad_pos_y -= move_pos_pad_display_y
 
 	pad_is_visible = !pad_is_visible
+	interface.visible = pad_is_visible
+	
+
+func _on_camera_selected(id: int):
+	for cam in cameras:
+		cam.current = false
+	cameras[id].current = true
+	print(id)
