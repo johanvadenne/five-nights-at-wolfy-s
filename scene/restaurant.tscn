@@ -102,15 +102,26 @@ visible = false
 mesh = SubResource("BoxMesh_nd5ki")
 skeleton = NodePath("../..")
 
-[node name="robot" parent="." instance=ExtResource("5_3l3ff")]
+[node name="robot_1" parent="." instance=ExtResource("5_3l3ff")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.10340278, 0.00790292, -12.194188)
 script = ExtResource("6_laarl")
 
-[node name="Timer_Mouvement" type="Timer" parent="robot"]
+[node name="Timer_Mouvement" type="Timer" parent="robot_1"]
 wait_time = 3.0
 autostart = true
 
-[node name="Timer_Attack" type="Timer" parent="robot"]
+[node name="Timer_Attack" type="Timer" parent="robot_1"]
+autostart = true
+
+[node name="robot_2" parent="." instance=ExtResource("5_3l3ff")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 1.4278244, 0.00790292, -12.194188)
+script = ExtResource("6_laarl")
+
+[node name="Timer_Mouvement" type="Timer" parent="robot_2"]
+wait_time = 3.0
+autostart = true
+
+[node name="Timer_Attack" type="Timer" parent="robot_2"]
 autostart = true
 
 [node name="Node3D_TeleportationPoint" type="Node3D" parent="."]
@@ -180,7 +191,9 @@ mesh = SubResource("BoxMesh_pa824")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D_door_button_right_door/Button_porte_right/StaticBody3D"]
 shape = SubResource("BoxShape3D_nd5ki")
 
-[connection signal="timeout" from="robot/Timer_Mouvement" to="robot" method="_on_timer_mouvement_timeout"]
-[connection signal="timeout" from="robot/Timer_Attack" to="robot" method="_on_timer_attack_timeout"]
+[connection signal="timeout" from="robot_1/Timer_Mouvement" to="robot_1" method="_on_timer_mouvement_timeout"]
+[connection signal="timeout" from="robot_1/Timer_Attack" to="robot_1" method="_on_timer_attack_timeout"]
+[connection signal="timeout" from="robot_2/Timer_Mouvement" to="robot_2" method="_on_timer_mouvement_timeout"]
+[connection signal="timeout" from="robot_2/Timer_Attack" to="robot_2" method="_on_timer_attack_timeout"]
 [connection signal="input_event" from="Node3D_door_button_left_door/Button_porte_gauche/StaticBody3D" to="Left_Door" method="_on_static_body_3d_input_event"]
 [connection signal="input_event" from="Node3D_door_button_right_door/Button_porte_right/StaticBody3D" to="Right_Door" method="_on_static_body_3d_input_event"]

@@ -8,9 +8,9 @@ extends Node3D
 @export var move_speed_pad_display_y := 15
 @export var on_ready_id_camera_actif := 0
 
-@export var drain_battery_per_second_defaut := 5.0
-@export var drain_battery_per_second_camera := 5.0
-@export var drain_battery_per_second_porte := 5.0
+@export var drain_battery_per_second_defaut := 0.2
+@export var drain_battery_per_second_camera := 0.2
+@export var drain_battery_per_second_porte := 0.2
 @export var drain_energy_total := 0.0
 @export var range_desactive_light := 1.0
 
