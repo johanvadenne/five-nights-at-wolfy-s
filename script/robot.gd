@@ -172,7 +172,7 @@ func generate_paths(current: Marker3D,target: Marker3D,visited: Array[Marker3D])
 func _on_timer_attack_timeout() -> void:
 	
 	if attack():
-		if get_door().Open:
+		if get_door().open:
 			global_position = mrk_screamer.global_position
 			rotation = mrk_screamer.rotation
 			position_marker_robot = mrk_screamer
@@ -180,6 +180,7 @@ func _on_timer_attack_timeout() -> void:
 		else:
 			change_state_robot(type_state.MOUVEMENT)
 			init_timer()
+			_on_timer_mouvement_timeout()
 
 func change_state_robot(state_param: type_state, random: bool = false):
 	

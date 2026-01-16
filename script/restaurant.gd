@@ -7,16 +7,23 @@ extends Node3D
 @export var move_pos_pad_display_y := 1
 @export var move_speed_pad_display_y := 15
 @export var on_ready_id_camera_actif := 0
-@export var battery := 100
 
+@export var drain_battery_per_second_defaut := 5.0
+@export var drain_battery_per_second_camera := 5.0
+@export var drain_battery_per_second_porte := 5.0
+@export var drain_energy_total := 0.0
+@export var range_desactive_light := 2.0
+
+@onready var battery: ProgressBar= $UI_Battery/Battery
 @onready var camera3d_player: Camera3D = $Camera3D_player
 @onready var pad: Node3D = $Camera3D_player/Pad_3D
 @onready var sprite3d_camera: Sprite3D = $Camera3D_player/Pad/Sprite3D_Camera
 @onready var subviewport: SubViewport = $Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport
-@onready var interface: Control = $Interface
+@onready var interface: Control = $UI_Camera
 @onready var node3d_teleportation_point := $Node3D_TeleportationPoint
 @onready var robot_1 := $robot
 @onready var plafond := $restaurant/Plafond
+@onready var light_Desktop := $LightDesktop
 
 
 # activation de fonction
@@ -46,6 +53,7 @@ func _ready():
 	interface.camera_selected.connect(_on_camera_selected)
 	pad.set_position(Vector3(0,-1,-0.6)) # position tablette
 	plafond.visible = true
+	battery.value = 100
 	
 	# init des caméras
 	for camera: Camera3D in cameras:
@@ -60,7 +68,17 @@ func _process(delta):
 	rotate_camera(delta)
 	display_camera()
 	init(delta)
+	calcul_battery(delta)
 
+func calcul_battery(delta: float):
+	var drain_energy_calcul: float = (drain_battery_per_second_defaut + drain_energy_total)*delta
+	battery.value -= max(drain_energy_calcul,0.0)
+	
+	if battery.value <= 0.0:
+		shutdown_light_camera()
+		desactive_pad()
+		light_Desktop.omni_range = range_desactive_light
+	
 func init(delta):
 	# je ne peux pas bouger de gauche à droite si la tablette est activé
 	func_rotate_camera_bool = !pad_is_visible
@@ -94,6 +112,9 @@ func rotate_camera(delta):
 
 func display_camera():
 	
+	if battery.value <= 0.0:
+		return
+	
 	var mouse_y = get_viewport().get_mouse_position().y
 	var screen_height = get_viewport().get_visible_rect().size.y
 	var trigger_zone = screen_height / zone_display_camera
@@ -114,12 +135,19 @@ func display_camera():
 func toggle_pad():
 	if not pad_is_visible:
 		pad_pos_y += move_pos_pad_display_y
+		drain_energy_total += drain_battery_per_second_camera
 	else:
 		pad_pos_y -= move_pos_pad_display_y
+		drain_energy_total -= drain_battery_per_second_camera
 
 	pad_is_visible = !pad_is_visible
 	interface.visible = pad_is_visible
-	
+
+func desactive_pad():
+	if pad_is_visible:
+		pad_pos_y -= move_pos_pad_display_y
+	pad_is_visible = false
+	interface.visible = false
 
 func _on_camera_selected(id: int):
 	shutdown_light_camera()

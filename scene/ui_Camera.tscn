@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bl3lwb0jwuspt" path="res://script/interface.gd" id="1_bf661"]
 [ext_resource type="Texture2D" uid="uid://btb1462q4dxr6" path="res://2D/architecture_restaurant_camera_de surveillance.drawio.png" id="1_i8sso"]
 
-[node name="Interface" type="Control"]
+[node name="UI_Camera" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
