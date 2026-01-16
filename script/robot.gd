@@ -88,10 +88,10 @@ func moove_robot():
 
 func change_etat():
 	if nbr_etat < nbr_max_etat_mouvement and randf() > probability_chage_etat and etat == type_etat.MOUVEMENT:
+		nbr_etat+=1
+	else:
 		etat = type_etat.ATTACK
 		nbr_etat=0
-	else:
-		nbr_etat+=1
 
 func is_behind_a_door() -> bool:
 	return marker_door.has(Marker)
