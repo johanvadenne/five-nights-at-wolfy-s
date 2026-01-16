@@ -7,6 +7,7 @@ extends Node3D
 @export var move_pos_pad_display_y := 1
 @export var move_speed_pad_display_y := 15
 @export var on_ready_id_camera_actif := 0
+@export var battery := 100
 
 @onready var camera3d_player: Camera3D = $Camera3D_player
 @onready var pad: Node3D = $Camera3D_player/Pad_3D
