@@ -103,6 +103,13 @@ visible = false
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.10340278, 0.00790292, -12.194188)
 script = ExtResource("6_laarl")
 
+[node name="Timer_Mouvement" type="Timer" parent="robot"]
+wait_time = 3.0
+autostart = true
+
+[node name="Timer_Attack" type="Timer" parent="robot"]
+autostart = true
+
 [node name="Node3D_TeleportationPoint" type="Node3D" parent="."]
 
 [node name="Scene" type="Marker3D" parent="Node3D_TeleportationPoint"]
@@ -138,10 +145,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7614045, 0, 9.194981)
 [node name="PG" type="Marker3D" parent="Node3D_TeleportationPoint"]
 transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, -3.2098546, 0, 8.825354)
 
-[node name="Timer" type="Timer" parent="."]
-wait_time = 2.5
-autostart = true
-
 [node name="Left_Door" parent="." instance=ExtResource("7_irome")]
 transform = Transform3D(0.755, 0, 0, 0, 0.525, 0, 0, 0, 0.755, -2.5422184, 0.12638426, 9.16388)
 script = ExtResource("9_nd5ki")
@@ -174,6 +177,7 @@ mesh = SubResource("BoxMesh_pa824")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D_door_button_right_door/Button_porte_right/StaticBody3D"]
 shape = SubResource("BoxShape3D_nd5ki")
 
-[connection signal="timeout" from="Timer" to="robot" method="_on_timer_timeout"]
+[connection signal="timeout" from="robot/Timer_Mouvement" to="robot" method="_on_timer_mouvement_timeout"]
+[connection signal="timeout" from="robot/Timer_Attack" to="robot" method="_on_timer_attack_timeout"]
 [connection signal="input_event" from="Node3D_door_button_left_door/Button_porte_gauche/StaticBody3D" to="Left_Door" method="_on_static_body_3d_input_event"]
 [connection signal="input_event" from="Node3D_door_button_right_door/Button_porte_right/StaticBody3D" to="Right_Door" method="_on_static_body_3d_input_event"]
