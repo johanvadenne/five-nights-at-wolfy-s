@@ -12,7 +12,7 @@ extends Node3D
 @export var drain_battery_per_second_camera := 5.0
 @export var drain_battery_per_second_porte := 5.0
 @export var drain_energy_total := 0.0
-@export var range_desactive_light := 2.0
+@export var range_desactive_light := 1.0
 
 @onready var battery: ProgressBar= $UI_Battery/Battery
 @onready var camera3d_player: Camera3D = $Camera3D_player
@@ -77,7 +77,9 @@ func calcul_battery(delta: float):
 	if battery.value <= 0.0:
 		shutdown_light_camera()
 		desactive_pad()
-		light_Desktop.omni_range = range_desactive_light
+		light_Desktop.omni_range -= 10.0 * delta
+		light_Desktop.omni_range = max(light_Desktop.omni_range, 1.0)
+
 	
 func init(delta):
 	# je ne peux pas bouger de gauche à droite si la tablette est activé
