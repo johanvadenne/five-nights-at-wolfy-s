@@ -7,30 +7,43 @@ extends Node3D
 @export var nbr_max_wait_trip_attack = 3
 @export var nbr_max_etat_mouvement = 2
 @export var probability_chage_etat = 0.5
-@export var probability_moove = 0.5 # 0.0 - 1.0
+@export var probability_moove = 0.5
 
+@onready var mrk_scene: Marker3D = $"../Node3D_TeleportationPoint/Scene"
+@onready var mrk_salle_de_jeu: Marker3D = $"../Node3D_TeleportationPoint/SDJ"
+@onready var mrk_salle_a_manger: Marker3D = $"../Node3D_TeleportationPoint/SAM"
+@onready var mrk_entree: Marker3D = $"../Node3D_TeleportationPoint/Entree"
+@onready var mrk_chambre_froide: Marker3D = $"../Node3D_TeleportationPoint/CF"
+@onready var mrk_cuisine: Marker3D = $"../Node3D_TeleportationPoint/Cuisine"
+@onready var mrk_couloir_1: Marker3D = $"../Node3D_TeleportationPoint/C1"
+@onready var mrk_couloir_2: Marker3D = $"../Node3D_TeleportationPoint/C2"
+@onready var mrk_porte_droite: Marker3D = $"../Node3D_TeleportationPoint/PD"
+@onready var mrk_porte_gauche: Marker3D = $"../Node3D_TeleportationPoint/PG"
+
+@onready var n3d_porte_gauche: Node3D = $"../Left_Door"
+@onready var n3d_porte_droite: Node3D = $"../Right_Door"
 
 # chemin
 @onready var paths := { "Markers": {
-	$"../Node3D_TeleportationPoint/Scene" : [$"../Node3D_TeleportationPoint/SDJ", $"../Node3D_TeleportationPoint/SAM", $"../Node3D_TeleportationPoint/Entree"], 
-	$"../Node3D_TeleportationPoint/SDJ" : [$"../Node3D_TeleportationPoint/SAM"], 
-	$"../Node3D_TeleportationPoint/SAM" : [$"../Node3D_TeleportationPoint/Scene", $"../Node3D_TeleportationPoint/SDJ", $"../Node3D_TeleportationPoint/Entree", $"../Node3D_TeleportationPoint/Cuisine", $"../Node3D_TeleportationPoint/C1"], 
-	$"../Node3D_TeleportationPoint/Entree" : [$"../Node3D_TeleportationPoint/Scene", $"../Node3D_TeleportationPoint/SAM"], 
-	$"../Node3D_TeleportationPoint/CF" : [$"../Node3D_TeleportationPoint/Cuisine"], 
-	$"../Node3D_TeleportationPoint/Cuisine" : [$"../Node3D_TeleportationPoint/SAM", $"../Node3D_TeleportationPoint/CF", $"../Node3D_TeleportationPoint/C1"], 
-	$"../Node3D_TeleportationPoint/C1" : [$"../Node3D_TeleportationPoint/SAM", $"../Node3D_TeleportationPoint/Cuisine", $"../Node3D_TeleportationPoint/C2", $"../Node3D_TeleportationPoint/PG"], 
-	$"../Node3D_TeleportationPoint/C2" : [$"../Node3D_TeleportationPoint/C1", $"../Node3D_TeleportationPoint/PD"], 
-	$"../Node3D_TeleportationPoint/PD" : [$"../Node3D_TeleportationPoint/C2"], 
-	$"../Node3D_TeleportationPoint/PG" : [$"../Node3D_TeleportationPoint/C1"]
+	mrk_scene : [mrk_salle_de_jeu, mrk_salle_a_manger, mrk_entree], 
+	mrk_salle_de_jeu : [mrk_salle_a_manger], 
+	mrk_salle_a_manger : [mrk_scene, mrk_salle_de_jeu, mrk_entree, mrk_cuisine, mrk_couloir_1], 
+	mrk_entree : [mrk_scene, mrk_salle_a_manger], 
+	mrk_chambre_froide : [mrk_cuisine], 
+	mrk_cuisine : [mrk_salle_a_manger, mrk_chambre_froide, mrk_couloir_1], 
+	mrk_couloir_1 : [mrk_salle_a_manger, mrk_cuisine, mrk_couloir_2, mrk_porte_gauche], 
+	mrk_couloir_2 : [mrk_couloir_1, mrk_porte_droite], 
+	mrk_porte_droite : [mrk_couloir_2], 
+	mrk_porte_gauche : [mrk_couloir_1]
 	}
 }
 @onready var marker_door := {
-	$"../Node3D_TeleportationPoint/PG" : $"../Left_Door",
-	$"../Node3D_TeleportationPoint/PD" : $"../Right_Door"
+	mrk_porte_gauche : n3d_porte_gauche,
+	mrk_porte_droite : n3d_porte_droite
 }
 
-@onready var objectif_marker: Array[Marker3D] = [$"../Node3D_TeleportationPoint/PD", $"../Node3D_TeleportationPoint/PG"]
-@onready var objectif_mouvement_marker: Array[Marker3D] = [$"../Node3D_TeleportationPoint/Scene", $"../Node3D_TeleportationPoint/SDJ", $"../Node3D_TeleportationPoint/SAM", $"../Node3D_TeleportationPoint/Entree", $"../Node3D_TeleportationPoint/CF", $"../Node3D_TeleportationPoint/Cuisine"]
+@onready var objectif_marker: Array[Marker3D] = [mrk_porte_droite, mrk_porte_gauche]
+@onready var objectif_mouvement_marker: Array[Marker3D] = [mrk_scene, mrk_salle_de_jeu, mrk_salle_a_manger, mrk_entree, mrk_chambre_froide, mrk_cuisine]
 @onready var marker_attack: Marker3D = $"../Node3D_TeleportationPoint/BDS"
 @onready var timer_mouvement: Timer = $Timer_Mouvement
 @onready var timer_attack: Timer = $Timer_Attack
@@ -57,7 +70,7 @@ func _ready() -> void:
 
 
 func init_placement_robot():
-	Marker = $"../Node3D_TeleportationPoint/Scene"
+	Marker = mrk_scene
 	global_position = Marker.global_position
 
 
