@@ -1,0 +1,61 @@
+[gd_scene load_steps=8 format=3 uid="uid://cu74b7jtyyag3"]
+
+[ext_resource type="Script" uid="uid://cho3bxeldkyy6" path="res://script/test.gd" id="1_bp0px"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_m2k3b"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_fghjm"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bp0px"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_fghjm")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_m2k3b"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_bp0px")
+
+[sub_resource type="BoxMesh" id="BoxMesh_fghjm"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fghjm"]
+size = Vector3(2.0021973, 2.0200195, 0.03967285)
+
+[node name="Node3D" type="StaticBody3D"]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.95632005, 0.29232162, 0, -0.29232162, 0.95632005, 0, 1.1533018, 3.8577447)
+script = ExtResource("1_bp0px")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.4499352)
+texture = SubResource("ViewportTexture_m2k3b")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.811625, 0.58417886, 0, -0.58417886, 0.811625, 0, 1.3985314, 1.7461283)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.51921666, 1.0720615)
+mesh = SubResource("PlaneMesh_m2k3b")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.5320168)
+mesh = SubResource("BoxMesh_fghjm")
+
+[node name="SubViewport" type="SubViewport" parent="."]
+
+[node name="Button" type="Button" parent="SubViewport"]
+offset_right = 44.0
+offset_bottom = 31.0
+text = "TEST"
+
+[node name="Camera3D2" type="Camera3D" parent="SubViewport"]
+transform = Transform3D(1, 0, 0, 0, 0.8325637, 0.5539293, 0, -0.5539293, 0.8325637, 0, 0.8652253, -1.9721379)
+current = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0052490234, -0.51000977, 1.1102469)
+shape = SubResource("BoxShape3D_fghjm")
+
+[connection signal="input_event" from="." to="Camera3D" method="_on_input_event"]
+[connection signal="pressed" from="SubViewport/Button" to="." method="_on_button_pressed"]

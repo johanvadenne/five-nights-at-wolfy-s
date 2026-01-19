@@ -8,8 +8,8 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -50.0
-offset_top = -38.0
+offset_left = 49.0
+offset_top = 36.0
 offset_right = -50.0
 offset_bottom = -38.0
 grow_horizontal = 2
@@ -17,8 +17,8 @@ grow_vertical = 2
 script = ExtResource("1_bf661")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(831.4322, 366.50006)
-scale = Vector2(0.56505316, 0.58933705)
+position = Vector2(270, 237.00002)
+scale = Vector2(0.29910523, 0.31195965)
 texture = ExtResource("1_i8sso")
 
 [node name="CAM1" type="Button" parent="Sprite2D"]
@@ -27,6 +27,7 @@ offset_top = 292.7017
 offset_right = 245.43985
 offset_bottom = 334.7017
 text = "CAM 1"
+metadata/_edit_use_anchors_ = true
 
 [node name="CAM2" type="Button" parent="Sprite2D"]
 offset_left = -129.95622
@@ -34,6 +35,7 @@ offset_top = 292.70163
 offset_right = -59.956223
 offset_bottom = 333.70163
 text = "CAM 2"
+metadata/_edit_use_anchors_ = true
 
 [node name="CAM3" type="Button" parent="Sprite2D"]
 offset_left = 82.41312
@@ -41,6 +43,7 @@ offset_top = 173.9241
 offset_right = 153.41312
 offset_bottom = 215.9241
 text = "CAM 3"
+metadata/_edit_use_anchors_ = true
 
 [node name="CAM4" type="Button" parent="Sprite2D"]
 offset_left = -62.705917
@@ -48,6 +51,7 @@ offset_top = 173.9241
 offset_right = 7.2940826
 offset_bottom = 214.9241
 text = "CAM 4"
+metadata/_edit_use_anchors_ = true
 
 [node name="CAM5" type="Button" parent="Sprite2D"]
 offset_left = -246.75943
@@ -55,6 +59,7 @@ offset_top = 158.65271
 offset_right = -175.75943
 offset_bottom = 200.65271
 text = "CAM 5"
+metadata/_edit_use_anchors_ = true
 
 [node name="CAM6" type="Button" parent="Sprite2D"]
 offset_left = -365.3323
@@ -62,13 +67,15 @@ offset_top = 92.47666
 offset_right = -295.3323
 offset_bottom = 133.47665
 text = "CAM 6"
+metadata/_edit_use_anchors_ = true
 
 [node name="CAM7" type="Button" parent="Sprite2D"]
 offset_left = -252.06866
 offset_top = -235.00995
 offset_right = -181.06866
-offset_bottom = -193.00995
+offset_bottom = -193.00993
 text = "CAM 7"
+metadata/_edit_use_anchors_ = true
 
 [node name="CAM8" type="Button" parent="Sprite2D"]
 offset_left = 117.80806
@@ -76,6 +83,7 @@ offset_top = -48.35954
 offset_right = 187.80806
 offset_bottom = -7.359539
 text = "CAM 8"
+metadata/_edit_use_anchors_ = true
 
 [node name="CAM9" type="Button" parent="Sprite2D"]
 offset_left = 291.243
@@ -83,13 +91,15 @@ offset_top = -316.4574
 offset_right = 362.243
 offset_bottom = -274.4574
 text = "CAM 9"
+metadata/_edit_use_anchors_ = true
 
 [node name="CAM10" type="Button" parent="Sprite2D"]
 offset_left = -119.33775
 offset_top = -248.58453
 offset_right = -49.337753
-offset_bottom = -207.58453
+offset_bottom = -207.58452
 text = "CAM 10"
+metadata/_edit_use_anchors_ = true
 
 [connection signal="pressed" from="Sprite2D/CAM1" to="." method="_pressed" binds= [0]]
 [connection signal="pressed" from="Sprite2D/CAM2" to="." method="_pressed" binds= [1]]

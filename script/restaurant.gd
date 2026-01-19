@@ -16,12 +16,11 @@ extends Node3D
 
 @onready var battery: ProgressBar= $UI_Battery/Battery
 @onready var camera3d_player: Camera3D = $Camera3D_player
-@onready var pad: Node3D = $Camera3D_player/Pad_3D
-@onready var sprite3d_camera: Sprite3D = $Camera3D_player/Pad/Sprite3D_Camera
-@onready var subviewport: SubViewport = $Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport
-@onready var interface: Control = $UI_Camera
+@onready var pad: Node3D = $Camera3D_player/Tablette
+@onready var ecran_camera: MeshInstance3D = $Camera3D_player/Tablette/Ecran_Camera
+@onready var subviewport: SubViewport = $SubViewport
+@onready var interface: Control = $SubViewport/UI_Camera
 @onready var node3d_teleportation_point := $Node3D_TeleportationPoint
-@onready var robot_1 := $robot
 @onready var plafond := $restaurant/Plafond
 @onready var light_Desktop := $LightDesktop
 
@@ -31,16 +30,16 @@ var func_rotate_camera_bool: bool = true
 
 # Caméra
 @onready var cameras := [
-	$Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport/Camera3D_CAM1, 
-	$Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport/Camera3D_CAM2, 
-	$Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport/Camera3D_CAM3, 
-	$Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport/Camera3D_CAM4, 
-	$Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport/Camera3D_CAM5, 
-	$Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport/Camera3D_CAM6, 
-	$Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport/Camera3D_CAM7, 
-	$Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport/Camera3D_CAM8, 
-	$Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport/Camera3D_CAM9, 
-	$Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport/Camera3D_CAM10
+	$SubViewport/Camera3D_CAM1, 
+	$SubViewport/Camera3D_CAM2, 
+	$SubViewport/Camera3D_CAM3, 
+	$SubViewport/Camera3D_CAM4, 
+	$SubViewport/Camera3D_CAM5, 
+	$SubViewport/Camera3D_CAM6, 
+	$SubViewport/Camera3D_CAM7, 
+	$SubViewport/Camera3D_CAM8, 
+	$SubViewport/Camera3D_CAM9, 
+	$SubViewport/Camera3D_CAM10
 ]
 
 
@@ -51,7 +50,7 @@ var pad_pos_y := -1.0
 
 func _ready():
 	interface.camera_selected.connect(_on_camera_selected)
-	pad.set_position(Vector3(0,-1,-0.6)) # position tablette
+	init_pad()
 	plafond.visible = true
 	battery.value = 100
 	
@@ -69,6 +68,18 @@ func _process(delta):
 	display_camera()
 	init(delta)
 	calcul_battery(delta)
+	
+
+func init_pad():
+	pad.set_position(Vector3(0,-1,-0.6)) # position tablette
+	pad.tab_intercation.connect(_on_input_event_tab)
+	var new_mat: StandardMaterial3D = StandardMaterial3D.new()
+	var viewport_texture := subviewport.get_texture()
+	new_mat.albedo_texture = viewport_texture
+	new_mat.flags_unshaded = true
+	ecran_camera.set_surface_override_material(0, new_mat)
+
+
 
 func calcul_battery(delta: float):
 	var drain_energy_calcul: float = (drain_battery_per_second_defaut + drain_energy_total)*delta
@@ -143,13 +154,11 @@ func toggle_pad():
 		drain_energy_total -= drain_battery_per_second_camera
 
 	pad_is_visible = !pad_is_visible
-	interface.visible = pad_is_visible
 
 func desactive_pad():
 	if pad_is_visible:
 		pad_pos_y -= move_pos_pad_display_y
 	pad_is_visible = false
-	interface.visible = false
 
 func _on_camera_selected(id: int):
 	shutdown_light_camera()
@@ -164,3 +173,16 @@ func shutdown_light_camera():
 	for camera: Camera3D in cameras:
 		var light : OmniLight3D = camera.get_child(0)
 		light.visible = false
+
+func _on_input_event_tab(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
+	var mouse3D = ecran_camera.global_transform.affine_inverse() * event_position
+	var calculate2DPosition = Vector2(mouse3D.x, mouse3D.z)
+
+	var planeSize = ecran_camera.mesh.size
+	calculate2DPosition += planeSize / 2
+	calculate2DPosition /= planeSize
+	
+	var mouse2D = calculate2DPosition * Vector2(subviewport.size)
+	
+	event.position = mouse2D
+	subviewport.push_input(event)

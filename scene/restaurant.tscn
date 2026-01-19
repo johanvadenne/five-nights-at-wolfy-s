@@ -1,17 +1,14 @@
-[gd_scene load_steps=14 format=3 uid="uid://beqf7yps70vgr"]
+[gd_scene load_steps=13 format=3 uid="uid://beqf7yps70vgr"]
 
 [ext_resource type="PackedScene" uid="uid://cf3knbp736jxp" path="res://3D/restaurant.fbx" id="1_34gxl"]
 [ext_resource type="Script" uid="uid://bieub7tvgedeh" path="res://script/restaurant.gd" id="1_rpdjg"]
-[ext_resource type="PackedScene" uid="uid://ggefegngd8e1" path="res://3D/camera.fbx" id="2_bm66k"]
 [ext_resource type="PackedScene" uid="uid://cgl4a6a2mopif" path="res://scene/ui_battery.tscn" id="3_nd5ki"]
 [ext_resource type="PackedScene" uid="uid://dvnmbypg4gw4o" path="res://scene/ui_Camera.tscn" id="4_bm66k"]
+[ext_resource type="PackedScene" uid="uid://drar65jmr6kar" path="res://scene/tablette.tscn" id="4_nd5ki"]
 [ext_resource type="PackedScene" uid="uid://bbr5lk7weuqwi" path="res://3D/robot.fbx" id="5_3l3ff"]
 [ext_resource type="Script" uid="uid://b4d6vfdcb6tvf" path="res://script/robot.gd" id="6_laarl"]
 [ext_resource type="PackedScene" uid="uid://d4kxlkb26uaqt" path="res://3D/porte_grille.fbx" id="7_irome"]
 [ext_resource type="Script" uid="uid://c46lq87jkuuhw" path="res://script/door_button.gd" id="9_nd5ki"]
-
-[sub_resource type="ViewportTexture" id="ViewportTexture_bm66k"]
-viewport_path = NodePath("Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport")
 
 [sub_resource type="BoxMesh" id="BoxMesh_nd5ki"]
 size = Vector3(1.995, 0.001, 2.145)
@@ -23,76 +20,71 @@ size = Vector3(1.995, 0.001, 2.145)
 [node name="Restaurant" type="Node3D"]
 script = ExtResource("1_rpdjg")
 
-[node name="UI_Camera" parent="." instance=ExtResource("4_bm66k")]
-visible = false
-
 [node name="UI_Battery" parent="." instance=ExtResource("3_nd5ki")]
 
 [node name="LightDesktop" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0.6149777, 1.81512, 9.571714)
 
+[node name="SubViewport" type="SubViewport" parent="."]
+
+[node name="UI_Camera" parent="SubViewport" instance=ExtResource("4_bm66k")]
+
+[node name="Camera3D_CAM1" type="Camera3D" parent="SubViewport"]
+transform = Transform3D(0.95129335, 0, -0.3082871, 0, 1, 0, 0.3082871, 0, 0.95129335, 4.663789, 1.41766, 11.388071)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="SubViewport/Camera3D_CAM1"]
+
+[node name="Camera3D_CAM2" type="Camera3D" parent="SubViewport"]
+transform = Transform3D(0.99727213, 0, 0.073812366, 0, 1, 0, -0.073812366, 0, 0.99727213, -3.158468, 1.22231, 11.2766905)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="SubViewport/Camera3D_CAM2"]
+
+[node name="Camera3D_CAM3" type="Camera3D" parent="SubViewport"]
+transform = Transform3D(0.6807844, 0, -0.73248386, 0, 1, 0, 0.73248386, 0, 0.6807844, 3.5091562, 1.41766, 6.8272724)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="SubViewport/Camera3D_CAM3"]
+
+[node name="Camera3D_CAM4" type="Camera3D" parent="SubViewport"]
+transform = Transform3D(0.64889085, 0, 0.7608815, 0, 1, 0, -0.7608815, 0, 0.64889085, -1.3699446, 1.41766, 6.8272724)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="SubViewport/Camera3D_CAM4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06439781, 0, -2.4360719)
+
+[node name="Camera3D_CAM5" type="Camera3D" parent="SubViewport"]
+transform = Transform3D(0.9551287, 0, 0.29619104, 0, 1, 0, -0.29619104, 0, 0.9551287, -7.160926, 1.41766, 5.045433)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="SubViewport/Camera3D_CAM5"]
+
+[node name="Camera3D_CAM6" type="Camera3D" parent="SubViewport"]
+transform = Transform3D(0.8284909, 0, 0.5600025, 0, 1, 0, -0.5600025, 0, 0.8284909, -10.8236, 1.41766, 3.1646008)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="SubViewport/Camera3D_CAM6"]
+
+[node name="Camera3D_CAM7" type="Camera3D" parent="SubViewport"]
+transform = Transform3D(0.2504481, 0, 0.96813005, 0, 1, 0, -0.96813005, 0, 0.2504481, -6.9134493, 1.41766, -8.565853)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="SubViewport/Camera3D_CAM7"]
+
+[node name="Camera3D_CAM8" type="Camera3D" parent="SubViewport"]
+transform = Transform3D(0.6621236, 0, 0.7493947, 0, 1, 0, -0.7493947, 0, 0.6621236, 5.4109488, 1.41766, -3.269825)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="SubViewport/Camera3D_CAM8"]
+
+[node name="Camera3D_CAM9" type="Camera3D" parent="SubViewport"]
+transform = Transform3D(-0.9560594, 0, 0.29317322, 0, 1, 0, -0.29317322, 0, -0.9560594, 11.498904, 1.41766, -12.129535)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="SubViewport/Camera3D_CAM9"]
+
+[node name="Camera3D_CAM10" type="Camera3D" parent="SubViewport"]
+transform = Transform3D(0.66942847, 0, -0.7428765, 0, 1, 0, 0.7428765, 0, 0.66942847, -2.310357, 1.41766, -9.258791)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="SubViewport/Camera3D_CAM10"]
+
 [node name="Camera3D_player" type="Camera3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.759451, 1.70224, 11.7351)
 
-[node name="Pad_3D" parent="Camera3D_player" instance=ExtResource("2_bm66k")]
-transform = Transform3D(-2.18557e-08, 0, -0.613, 0, 0.5, 0, 0.5, 0, -2.67951e-08, 0, 0, -0.7)
-
-[node name="Sprite3D_Camera" type="Sprite3D" parent="Camera3D_player/Pad_3D"]
-transform = Transform3D(-2.07629e-08, 0, 0.205, 0, 0.255, 0, -0.387755, 0, -7.31497e-09, 0.0448875, 0, 0)
-texture = SubResource("ViewportTexture_bm66k")
-
-[node name="SubViewport" type="SubViewport" parent="Camera3D_player/Pad_3D/Sprite3D_Camera"]
-
-[node name="Camera3D_CAM1" type="Camera3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport"]
-transform = Transform3D(0.95129335, 0, -0.3082871, 0, 1, 0, 0.3082871, 0, 0.95129335, 4.663789, 1.41766, 11.388071)
-
-[node name="OmniLight3D" type="OmniLight3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport/Camera3D_CAM1"]
-
-[node name="Camera3D_CAM2" type="Camera3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport"]
-transform = Transform3D(0.99727213, 0, 0.073812366, 0, 1, 0, -0.073812366, 0, 0.99727213, -3.158468, 1.22231, 11.2766905)
-
-[node name="OmniLight3D" type="OmniLight3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport/Camera3D_CAM2"]
-
-[node name="Camera3D_CAM3" type="Camera3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport"]
-transform = Transform3D(0.6807844, 0, -0.73248386, 0, 1, 0, 0.73248386, 0, 0.6807844, 3.5091562, 1.41766, 6.8272724)
-
-[node name="OmniLight3D" type="OmniLight3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport/Camera3D_CAM3"]
-
-[node name="Camera3D_CAM4" type="Camera3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport"]
-transform = Transform3D(0.64889085, 0, 0.7608815, 0, 1, 0, -0.7608815, 0, 0.64889085, -1.3699446, 1.41766, 6.8272724)
-
-[node name="OmniLight3D" type="OmniLight3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport/Camera3D_CAM4"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06439781, 0, -2.4360719)
-
-[node name="Camera3D_CAM5" type="Camera3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport"]
-transform = Transform3D(0.9551287, 0, 0.29619104, 0, 1, 0, -0.29619104, 0, 0.9551287, -7.160926, 1.41766, 5.045433)
-
-[node name="OmniLight3D" type="OmniLight3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport/Camera3D_CAM5"]
-
-[node name="Camera3D_CAM6" type="Camera3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport"]
-transform = Transform3D(0.8284909, 0, 0.5600025, 0, 1, 0, -0.5600025, 0, 0.8284909, -10.8236, 1.41766, 3.1646008)
-
-[node name="OmniLight3D" type="OmniLight3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport/Camera3D_CAM6"]
-
-[node name="Camera3D_CAM7" type="Camera3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport"]
-transform = Transform3D(0.2504481, 0, 0.96813005, 0, 1, 0, -0.96813005, 0, 0.2504481, -6.9134493, 1.41766, -8.565853)
-
-[node name="OmniLight3D" type="OmniLight3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport/Camera3D_CAM7"]
-
-[node name="Camera3D_CAM8" type="Camera3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport"]
-transform = Transform3D(0.6621236, 0, 0.7493947, 0, 1, 0, -0.7493947, 0, 0.6621236, 5.4109488, 1.41766, -3.269825)
-
-[node name="OmniLight3D" type="OmniLight3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport/Camera3D_CAM8"]
-
-[node name="Camera3D_CAM9" type="Camera3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport"]
-transform = Transform3D(-0.9560594, 0, 0.29317322, 0, 1, 0, -0.29317322, 0, -0.9560594, 11.498904, 1.41766, -12.129535)
-
-[node name="OmniLight3D" type="OmniLight3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport/Camera3D_CAM9"]
-
-[node name="Camera3D_CAM10" type="Camera3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport"]
-transform = Transform3D(0.66942847, 0, -0.7428765, 0, 1, 0, 0.7428765, 0, 0.66942847, -2.310357, 1.41766, -9.258791)
-
-[node name="OmniLight3D" type="OmniLight3D" parent="Camera3D_player/Pad_3D/Sprite3D_Camera/SubViewport/Camera3D_CAM10"]
+[node name="Tablette" parent="Camera3D_player" instance=ExtResource("4_nd5ki")]
+transform = Transform3D(-2.360415e-08, 0, -0.54, 0, 0.54, 0, 0.54, 0, -2.360415e-08, 0, 0, -1.068243)
 
 [node name="restaurant" parent="." instance=ExtResource("1_34gxl")]
 

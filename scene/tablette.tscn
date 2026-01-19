@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://drar65jmr6kar"]
+
+[ext_resource type="Script" uid="uid://c7imp468sie0t" path="res://script/tablette.gd" id="1_shl78"]
+[ext_resource type="PackedScene" uid="uid://ggefegngd8e1" path="res://3D/camera.fbx" id="1_wgmsp"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_shl78"]
+size = Vector3(1, 1.03125, 1.2966309)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_17ysd"]
+resource_local_to_scene = true
+
+[node name="Tablette" type="StaticBody3D"]
+script = ExtResource("1_shl78")
+
+[node name="camera" parent="." instance=ExtResource("1_wgmsp")]
+transform = Transform3D(1, 0, 0, 0, 0.9998943, 0.01453808, 0, -0.01453808, 0.9998943, 0, -0.02012968, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.1, 0, 0, 0, 1.285, 0, 0, 0, 1.545, 0.014886975, -0.02012968, -0.0069509298)
+shape = SubResource("BoxShape3D_shl78")
+
+[node name="Ecran_Camera" type="MeshInstance3D" parent="."]
+transform = Transform3D(-4.3929944e-08, 1, 0, 4.3929944e-08, 1.9106855e-15, -0.655, -1.005, -4.371139e-08, -2.8630959e-08, 0.05985999, -0.02012968, -0.003599763)
+mesh = SubResource("PlaneMesh_17ysd")
+skeleton = NodePath("")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]

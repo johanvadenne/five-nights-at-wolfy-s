@@ -1,8 +1,8 @@
 extends Node3D
 
 @export var position_marker_robot: Marker3D
-@export var wait_timer_mouve := 2.0
-@export var wait_timer_attack := 2.0
+@export var wait_timer_mouve := 1.0
+@export var wait_timer_attack := 1.0
 @export var nbr_max_wait_trip_moovement = 3
 @export var nbr_max_wait_trip_attack = 3
 @export var nbr_max_state_mouvement = 2
