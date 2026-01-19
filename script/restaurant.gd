@@ -71,7 +71,7 @@ func _process(delta):
 	
 
 func init_pad():
-	pad.set_position(Vector3(0,-1,-0.6)) # position tablette
+	pad.set_position(Vector3(0,-1,-0.5)) # position tablette
 	pad.tab_intercation.connect(_on_input_event_tab)
 	var new_mat: StandardMaterial3D = StandardMaterial3D.new()
 	var viewport_texture := subviewport.get_texture()

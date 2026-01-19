@@ -8,17 +8,15 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 49.0
-offset_top = 36.0
-offset_right = -50.0
-offset_bottom = -38.0
+offset_right = 768.0
+offset_bottom = 432.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_bf661")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(270, 237.00002)
-scale = Vector2(0.29910523, 0.31195965)
+position = Vector2(1371, 656)
+scale = Vector2(1.175, 1.175)
 texture = ExtResource("1_i8sso")
 
 [node name="CAM1" type="Button" parent="Sprite2D"]
