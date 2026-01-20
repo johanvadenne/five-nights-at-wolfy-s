@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://beqf7yps70vgr"]
+[gd_scene load_steps=14 format=3 uid="uid://beqf7yps70vgr"]
 
 [ext_resource type="PackedScene" uid="uid://cf3knbp736jxp" path="res://3D/restaurant.fbx" id="1_34gxl"]
 [ext_resource type="Script" uid="uid://bieub7tvgedeh" path="res://script/restaurant.gd" id="1_rpdjg"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://drar65jmr6kar" path="res://scene/tablette.tscn" id="4_nd5ki"]
 [ext_resource type="PackedScene" uid="uid://bbr5lk7weuqwi" path="res://3D/robot.fbx" id="5_3l3ff"]
 [ext_resource type="Script" uid="uid://b4d6vfdcb6tvf" path="res://script/robot.gd" id="6_laarl"]
+[ext_resource type="PackedScene" uid="uid://wsypmut0e27i" path="res://3D/wolky.fbx" id="6_op3tj"]
 [ext_resource type="PackedScene" uid="uid://d4kxlkb26uaqt" path="res://3D/porte_grille.fbx" id="7_irome"]
 [ext_resource type="Script" uid="uid://c46lq87jkuuhw" path="res://script/door_button.gd" id="9_nd5ki"]
 
@@ -23,7 +24,7 @@ script = ExtResource("1_rpdjg")
 [node name="UI_Battery" parent="." instance=ExtResource("3_nd5ki")]
 
 [node name="LightDesktop" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0.6149777, 1.81512, 9.571714)
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0.6149777, 1.81512, 10.3768835)
 
 [node name="SubViewport" type="SubViewport" parent="."]
 size = Vector2i(1920, 1080)
@@ -95,8 +96,20 @@ visible = false
 mesh = SubResource("BoxMesh_nd5ki")
 skeleton = NodePath("../..")
 
+[node name="wolky" parent="." instance=ExtResource("6_op3tj")]
+transform = Transform3D(0.73, 0, 0, 0, 0.73, 0, 0, 0, 0.73, 1.069989, 0, -12.2774935)
+script = ExtResource("6_laarl")
+
+[node name="Timer_Mouvement" type="Timer" parent="wolky"]
+wait_time = 3.0
+autostart = true
+
+[node name="Timer_Attack" type="Timer" parent="wolky"]
+autostart = true
+
 [node name="robot_1" parent="." instance=ExtResource("5_3l3ff")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.10340278, 0.00790292, -12.194188)
+visible = false
 script = ExtResource("6_laarl")
 
 [node name="Timer_Mouvement" type="Timer" parent="robot_1"]
@@ -104,17 +117,6 @@ wait_time = 3.0
 autostart = true
 
 [node name="Timer_Attack" type="Timer" parent="robot_1"]
-autostart = true
-
-[node name="robot_2" parent="." instance=ExtResource("5_3l3ff")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 1.4278244, 0.00790292, -12.194188)
-script = ExtResource("6_laarl")
-
-[node name="Timer_Mouvement" type="Timer" parent="robot_2"]
-wait_time = 3.0
-autostart = true
-
-[node name="Timer_Attack" type="Timer" parent="robot_2"]
 autostart = true
 
 [node name="Node3D_TeleportationPoint" type="Node3D" parent="."]
@@ -147,7 +149,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7022514, 0, 4.5696054)
 transform = Transform3D(0.25881907, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, 0.25881907, 4.669367, 0, 8.652252)
 
 [node name="BDS" type="Marker3D" parent="Node3D_TeleportationPoint"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7614045, 0, 9.194981)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7614045, 0, 10.023757)
 
 [node name="PG" type="Marker3D" parent="Node3D_TeleportationPoint"]
 transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, -3.2098546, 0, 8.825354)
@@ -184,9 +186,9 @@ mesh = SubResource("BoxMesh_pa824")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D_door_button_right_door/Button_porte_right/StaticBody3D"]
 shape = SubResource("BoxShape3D_nd5ki")
 
+[connection signal="timeout" from="wolky/Timer_Mouvement" to="wolky" method="_on_timer_mouvement_timeout"]
+[connection signal="timeout" from="wolky/Timer_Attack" to="wolky" method="_on_timer_attack_timeout"]
 [connection signal="timeout" from="robot_1/Timer_Mouvement" to="robot_1" method="_on_timer_mouvement_timeout"]
 [connection signal="timeout" from="robot_1/Timer_Attack" to="robot_1" method="_on_timer_attack_timeout"]
-[connection signal="timeout" from="robot_2/Timer_Mouvement" to="robot_2" method="_on_timer_mouvement_timeout"]
-[connection signal="timeout" from="robot_2/Timer_Attack" to="robot_2" method="_on_timer_attack_timeout"]
 [connection signal="input_event" from="Node3D_door_button_left_door/Button_porte_gauche/StaticBody3D" to="Left_Door" method="_on_static_body_3d_input_event"]
 [connection signal="input_event" from="Node3D_door_button_right_door/Button_porte_right/StaticBody3D" to="Right_Door" method="_on_static_body_3d_input_event"]
