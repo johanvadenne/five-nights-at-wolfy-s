@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://beqf7yps70vgr"]
+[gd_scene load_steps=23 format=3 uid="uid://beqf7yps70vgr"]
 
 [ext_resource type="PackedScene" uid="uid://cf3knbp736jxp" path="res://3D/restaurant.fbx" id="1_34gxl"]
 [ext_resource type="Script" uid="uid://bieub7tvgedeh" path="res://script/restaurant.gd" id="1_rpdjg"]
@@ -9,7 +9,9 @@
 [ext_resource type="Script" uid="uid://b4d6vfdcb6tvf" path="res://script/robot.gd" id="6_laarl"]
 [ext_resource type="PackedScene" uid="uid://wsypmut0e27i" path="res://3D/wolky.fbx" id="6_op3tj"]
 [ext_resource type="PackedScene" uid="uid://d4kxlkb26uaqt" path="res://3D/porte_grille.fbx" id="7_irome"]
+[ext_resource type="Script" uid="uid://b3vptbh67k3mc" path="res://script/robot_chambre_froide.gd" id="9_am8d0"]
 [ext_resource type="Script" uid="uid://c46lq87jkuuhw" path="res://script/door_button.gd" id="9_nd5ki"]
+[ext_resource type="PackedScene" uid="uid://4m888ncmji0q" path="res://3D/burreau.fbx" id="11_s8rc8"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_nd5ki"]
 size = Vector3(1.995, 0.001, 2.145)
@@ -18,13 +20,34 @@ size = Vector3(1.995, 0.001, 2.145)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nd5ki"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s8rc8"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_am8d0"]
+material = SubResource("StandardMaterial3D_s8rc8")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dqd5h"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cc05c"]
+albedo_color = Color(0, 0, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3v1yq"]
+material = SubResource("StandardMaterial3D_cc05c")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_s8rc8"]
+viewport_path = NodePath("Node3D/affiche_degre/SubViewport")
+
+[sub_resource type="LabelSettings" id="LabelSettings_am8d0"]
+line_spacing = 0.0
+font_size = 267
+
 [node name="Restaurant" type="Node3D"]
 script = ExtResource("1_rpdjg")
 
 [node name="UI_Battery" parent="." instance=ExtResource("3_nd5ki")]
 
 [node name="LightDesktop" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0.6149777, 1.81512, 10.3768835)
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0.730492, 1.81512, 10.742385)
 
 [node name="SubViewport" type="SubViewport" parent="."]
 size = Vector2i(1920, 1080)
@@ -32,72 +55,73 @@ size = Vector2i(1920, 1080)
 [node name="UI_Camera" parent="SubViewport" instance=ExtResource("4_bm66k")]
 
 [node name="Camera3D_CAM1" type="Camera3D" parent="SubViewport"]
-transform = Transform3D(0.95129335, 0, -0.3082871, 0, 1, 0, 0.3082871, 0, 0.95129335, 4.663789, 1.41766, 11.388071)
+transform = Transform3D(0.95129335, 0, -0.3082871, 0, 1, 0, 0.3082871, 0, 0.95129335, 4.663789, 1.6181085, 11.388071)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="SubViewport/Camera3D_CAM1"]
 
 [node name="Camera3D_CAM2" type="Camera3D" parent="SubViewport"]
-transform = Transform3D(0.99727213, 0, 0.073812366, 0, 1, 0, -0.073812366, 0, 0.99727213, -3.158468, 1.22231, 11.2766905)
+transform = Transform3D(0.99727213, 0, 0.073812366, 0, 1, 0, -0.073812366, 0, 0.99727213, -3.158468, 1.4227585, 11.2766905)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="SubViewport/Camera3D_CAM2"]
 
 [node name="Camera3D_CAM3" type="Camera3D" parent="SubViewport"]
-transform = Transform3D(0.6807844, 0, -0.73248386, 0, 1, 0, 0.73248386, 0, 0.6807844, 3.5091562, 1.41766, 6.8272724)
+transform = Transform3D(0.6807844, 0, -0.73248386, 0, 1, 0, 0.73248386, 0, 0.6807844, 3.5091562, 1.6181085, 6.8272724)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="SubViewport/Camera3D_CAM3"]
 
 [node name="Camera3D_CAM4" type="Camera3D" parent="SubViewport"]
-transform = Transform3D(0.64889085, 0, 0.7608815, 0, 1, 0, -0.7608815, 0, 0.64889085, -1.3699446, 1.41766, 6.8272724)
+transform = Transform3D(0.64889085, 0, 0.7608815, 0, 1, 0, -0.7608815, 0, 0.64889085, -1.3699446, 1.6181085, 6.8272724)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="SubViewport/Camera3D_CAM4"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06439781, 0, -2.4360719)
 
 [node name="Camera3D_CAM5" type="Camera3D" parent="SubViewport"]
-transform = Transform3D(0.9551287, 0, 0.29619104, 0, 1, 0, -0.29619104, 0, 0.9551287, -7.160926, 1.41766, 5.045433)
+transform = Transform3D(0.79923415, 0, 0.60101986, 0, 1, 0, -0.60101986, 0, 0.79923415, -7.7255187, 1.6181085, 5.045433)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="SubViewport/Camera3D_CAM5"]
 
 [node name="Camera3D_CAM6" type="Camera3D" parent="SubViewport"]
-transform = Transform3D(0.8284909, 0, 0.5600025, 0, 1, 0, -0.5600025, 0, 0.8284909, -10.8236, 1.41766, 3.1646008)
+transform = Transform3D(-0.95206016, 0, -0.30591077, 0, 1, 0, 0.30591077, 0, -0.95206016, 10.152973, 1.6181085, 0.1628716)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="SubViewport/Camera3D_CAM6"]
 
 [node name="Camera3D_CAM7" type="Camera3D" parent="SubViewport"]
-transform = Transform3D(0.2504481, 0, 0.96813005, 0, 1, 0, -0.96813005, 0, 0.2504481, -6.9134493, 1.41766, -8.565853)
+transform = Transform3D(0.2504481, 0, 0.96813005, 0, 1, 0, -0.96813005, 0, 0.2504481, -7.6961102, 1.6181085, -9.639879)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="SubViewport/Camera3D_CAM7"]
 
 [node name="Camera3D_CAM8" type="Camera3D" parent="SubViewport"]
-transform = Transform3D(0.6621236, 0, 0.7493947, 0, 1, 0, -0.7493947, 0, 0.6621236, 5.4109488, 1.41766, -3.269825)
+transform = Transform3D(0.6621236, 0, 0.7493947, 0, 1, 0, -0.7493947, 0, 0.6621236, 5.4109488, 1.6181085, -3.269825)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="SubViewport/Camera3D_CAM8"]
 
 [node name="Camera3D_CAM9" type="Camera3D" parent="SubViewport"]
-transform = Transform3D(-0.9560594, 0, 0.29317322, 0, 1, 0, -0.29317322, 0, -0.9560594, 11.498904, 1.41766, -12.129535)
+transform = Transform3D(-0.9560594, 0, 0.29317322, 0, 1, 0, -0.29317322, 0, -0.9560594, 11.498904, 1.6181085, -12.129535)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="SubViewport/Camera3D_CAM9"]
 
 [node name="Camera3D_CAM10" type="Camera3D" parent="SubViewport"]
-transform = Transform3D(0.66942847, 0, -0.7428765, 0, 1, 0, 0.7428765, 0, 0.66942847, -2.310357, 1.41766, -9.258791)
+transform = Transform3D(0.66942847, 0, -0.7428765, 0, 1, 0, 0.7428765, 0, 0.66942847, -2.310357, 1.6181085, -9.258791)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="SubViewport/Camera3D_CAM10"]
 
 [node name="Camera3D_player" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.759451, 1.70224, 11.7351)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.759, 1.6, 11.646)
 
 [node name="Tablette" parent="Camera3D_player" instance=ExtResource("4_nd5ki")]
 transform = Transform3D(-2.360415e-08, 0, -0.54, 0, 0.54, 0, 0.54, 0, -2.360415e-08, 0, 0, -1.068243)
 
 [node name="restaurant" parent="." instance=ExtResource("1_34gxl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.042800903, 0.048671722, -0.07351446)
 
 [node name="Plafond" type="MeshInstance3D" parent="restaurant"]
-transform = Transform3D(14.855, 0, 0, 0, 14.855, 0, 0, 0, 14.855, 0, 2.75, 0)
+transform = Transform3D(14.855, 0, 0, 0, 14.855, 0, 0, 0, 14.855, 0, 2.968339, 0)
 visible = false
 mesh = SubResource("BoxMesh_nd5ki")
 skeleton = NodePath("../..")
 
 [node name="wolky" parent="." instance=ExtResource("6_op3tj")]
-transform = Transform3D(0.73, 0, 0, 0, 0.73, 0, 0, 0, 0.73, 1.069989, 0, -12.2774935)
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 1.069989, 0.05027342, -12.2774935)
 script = ExtResource("6_laarl")
 
 [node name="Timer_Mouvement" type="Timer" parent="wolky"]
@@ -108,16 +132,10 @@ autostart = true
 autostart = true
 
 [node name="robot_1" parent="." instance=ExtResource("5_3l3ff")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.10340278, 0.00790292, -12.194188)
-visible = false
-script = ExtResource("6_laarl")
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -13.981979, 0.00790292, 0.6084614)
+script = ExtResource("9_am8d0")
 
-[node name="Timer_Mouvement" type="Timer" parent="robot_1"]
-wait_time = 3.0
-autostart = true
-
-[node name="Timer_Attack" type="Timer" parent="robot_1"]
-autostart = true
+[node name="Timer_changement_state" type="Timer" parent="robot_1"]
 
 [node name="Node3D_TeleportationPoint" type="Node3D" parent="."]
 
@@ -131,7 +149,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.501297, 0, -9.676743)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.265049, 0, -4.935753)
 
 [node name="Entree" type="Marker3D" parent="Node3D_TeleportationPoint"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.502205, 0, -9.264086)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.70387, 0, -10.603569)
 
 [node name="CF" type="Marker3D" parent="Node3D_TeleportationPoint"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.56307, 0, 0.6231842)
@@ -146,27 +164,27 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1370087, 0, 3.4663043)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7022514, 0, 4.5696054)
 
 [node name="PD" type="Marker3D" parent="Node3D_TeleportationPoint"]
-transform = Transform3D(0.25881907, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, 0.25881907, 4.669367, 0, 8.652252)
+transform = Transform3D(0.25881907, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, 0.25881907, 4.669367, 0, 9.22826)
 
 [node name="BDS" type="Marker3D" parent="Node3D_TeleportationPoint"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7614045, 0, 10.023757)
 
 [node name="PG" type="Marker3D" parent="Node3D_TeleportationPoint"]
-transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, -3.2098546, 0, 8.825354)
+transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, -3.2098546, 0, 9.24003)
 
 [node name="Left_Door" parent="." instance=ExtResource("7_irome")]
-transform = Transform3D(0.755, 0, 0, 0, 0.525, 0, 0, 0, 0.755, -2.5422184, 0.12638426, 9.16388)
+transform = Transform3D(0.755, 0, 0, 0, 0.56, 0, 0, 0, 0.755, -2.3379436, 0.042319298, 9.707157)
 script = ExtResource("9_nd5ki")
 
 [node name="Right_Door" parent="." instance=ExtResource("7_irome")]
-transform = Transform3D(0.755, 0, 0, 0, 0.525, 0, 0, 0, 0.755, 4.0480375, 0.12638426, 9.16388)
+transform = Transform3D(0.755, 0, 0, 0, 0.56, 0, 0, 0, 0.755, 3.9244084, 0.034665406, 9.707157)
 script = ExtResource("9_nd5ki")
 
 [node name="Node3D_door_button_left_door" type="Node3D" parent="."]
 transform = Transform3D(0.235, 0, 0, 0, 0.235, 0, 0, 0, 0.235, -2.3236685, 1.6956244, 10.248876)
 
 [node name="Button_porte_gauche" type="MeshInstance3D" parent="Node3D_door_button_left_door"]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0, -4.7683716e-07, 0)
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 1.0205288, -2.4402251, 1.8595161)
 mesh = SubResource("BoxMesh_pa824")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Node3D_door_button_left_door/Button_porte_gauche"]
@@ -178,7 +196,7 @@ shape = SubResource("BoxShape3D_nd5ki")
 transform = Transform3D(0.235, 0, 0, 0, 0.235, 0, 0, 0, 0.235, 3.874504, 1.6956244, 10.248876)
 
 [node name="Button_porte_right" type="MeshInstance3D" parent="Node3D_door_button_right_door"]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0, -4.7683716e-07, 0)
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 1, -0.5480242, -2.426845, 2.0797958)
 mesh = SubResource("BoxMesh_pa824")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Node3D_door_button_right_door/Button_porte_right"]
@@ -186,9 +204,49 @@ mesh = SubResource("BoxMesh_pa824")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D_door_button_right_door/Button_porte_right/StaticBody3D"]
 shape = SubResource("BoxShape3D_nd5ki")
 
+[node name="burreau" parent="." instance=ExtResource("11_s8rc8")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.8273825, 0, 10.792875)
+
+[node name="Node3D" type="Node3D" parent="."]
+
+[node name="up" type="MeshInstance3D" parent="Node3D"]
+transform = Transform3D(0.125, 0, 0, 0, 0.125, 0, 0, 0, 0.125, 1.3833148, 1.1774406, 10.351146)
+mesh = SubResource("BoxMesh_am8d0")
+skeleton = NodePath("StaticBody3D")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Node3D/up"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/up/StaticBody3D"]
+shape = SubResource("BoxShape3D_dqd5h")
+
+[node name="down" type="MeshInstance3D" parent="Node3D"]
+transform = Transform3D(0.125, 0, 0, 0, 0.125, 0, 0, 0, 0.125, 1.3833148, 1.0543525, 10.351146)
+mesh = SubResource("BoxMesh_3v1yq")
+skeleton = NodePath("StaticBody3D")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Node3D/down"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/down/StaticBody3D"]
+shape = SubResource("BoxShape3D_dqd5h")
+
+[node name="affiche_degre" type="Sprite3D" parent="Node3D"]
+transform = Transform3D(0.06, 0, 0, 0, 0.06, 0, 0, 0, 0.06, 1.6650107, 1.1616073, 10.33902)
+texture = SubResource("ViewportTexture_s8rc8")
+
+[node name="SubViewport" type="SubViewport" parent="Node3D/affiche_degre"]
+
+[node name="Degre" type="Label" parent="Node3D/affiche_degre/SubViewport"]
+offset_left = 10.0
+offset_top = 50.0
+offset_right = 567.0
+offset_bottom = 626.0
+text = "-00°"
+label_settings = SubResource("LabelSettings_am8d0")
+
 [connection signal="timeout" from="wolky/Timer_Mouvement" to="wolky" method="_on_timer_mouvement_timeout"]
 [connection signal="timeout" from="wolky/Timer_Attack" to="wolky" method="_on_timer_attack_timeout"]
-[connection signal="timeout" from="robot_1/Timer_Mouvement" to="robot_1" method="_on_timer_mouvement_timeout"]
-[connection signal="timeout" from="robot_1/Timer_Attack" to="robot_1" method="_on_timer_attack_timeout"]
+[connection signal="timeout" from="robot_1/Timer_changement_state" to="robot_1" method="_on_timer_changement_state_timeout"]
 [connection signal="input_event" from="Node3D_door_button_left_door/Button_porte_gauche/StaticBody3D" to="Left_Door" method="_on_static_body_3d_input_event"]
 [connection signal="input_event" from="Node3D_door_button_right_door/Button_porte_right/StaticBody3D" to="Right_Door" method="_on_static_body_3d_input_event"]
+[connection signal="input_event" from="Node3D/up/StaticBody3D" to="." method="_input_event_up_degre"]
+[connection signal="input_event" from="Node3D/down/StaticBody3D" to="." method="_input_event_down_degre"]

@@ -6,7 +6,7 @@ extends Node3D
 @export var nbr_max_wait_trip_moovement = 3
 @export var nbr_max_wait_trip_attack = 3
 @export var nbr_max_state_mouvement = 2
-@export var probability_chage_state = 0.5
+@export var probability_change_state = 0.5
 @export var probability_moove = 0.5
 
 @onready var mrk_scene: Marker3D = $"../Node3D_TeleportationPoint/Scene"
@@ -193,7 +193,7 @@ func change_state_robot(state_param: type_state, random: bool = false):
 
 func random_state() -> type_state:
 	var return_state: type_state = state
-	if nbr_same_state < nbr_max_state_mouvement and probability_chage_state >= randf() and state == type_state.MOUVEMENT:
+	if nbr_same_state < nbr_max_state_mouvement and probability_change_state >= randf() and state == type_state.MOUVEMENT:
 		nbr_same_state+=1
 	else:
 		return_state = type_state.ATTACK

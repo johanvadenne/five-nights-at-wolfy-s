@@ -7,6 +7,7 @@ extends Node3D
 @export var move_pos_pad_display_y := 1
 @export var move_speed_pad_display_y := 15
 @export var on_ready_id_camera_actif := 0
+@export var degre_celcus_chambre_froide := -12
 
 @export var drain_battery_per_second_defaut := 0.2
 @export var drain_battery_per_second_camera := 0.2
@@ -23,6 +24,8 @@ extends Node3D
 @onready var node3d_teleportation_point := $Node3D_TeleportationPoint
 @onready var plafond := $restaurant/Plafond
 @onready var light_Desktop := $LightDesktop
+@onready var label_degre := $Node3D/affiche_degre/SubViewport/Degre
+@onready var robot_1 := $robot_1
 
 
 # activation de fonction
@@ -47,12 +50,15 @@ var func_rotate_camera_bool: bool = true
 var zone_active_display_camera: bool = true
 var pad_is_visible: bool = false
 var pad_pos_y := -1.0
+enum click_button {UP, DOWN, NEUTRE}
 
 func _ready():
 	interface.camera_selected.connect(_on_camera_selected)
+	robot_1.change_temp.connect(robot_change_temperature)
 	init_pad()
 	plafond.visible = true
 	battery.value = 100
+	update_affiche_degre()
 	
 	# init des caméras
 	for camera: Camera3D in cameras:
@@ -186,3 +192,24 @@ func _on_input_event_tab(camera: Node, event: InputEvent, event_position: Vector
 	
 	event.position = mouse2D
 	subviewport.push_input(event)
+
+
+func _input_event_down_degre(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
+	if event is InputEventMouseButton and event.pressed:
+		update_affiche_degre(click_button.DOWN)
+
+
+func _input_event_up_degre(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
+	if event is InputEventMouseButton and event.pressed:
+		update_affiche_degre(click_button.UP)
+
+func robot_change_temperature(step: int):
+	degre_celcus_chambre_froide+=step
+	update_affiche_degre()
+
+func update_affiche_degre(action: click_button = click_button.NEUTRE):
+	if action == click_button.UP:
+		degre_celcus_chambre_froide+=1
+	elif action == click_button.DOWN:
+		degre_celcus_chambre_froide-=1
+	label_degre.text = str(degre_celcus_chambre_froide) + "°"

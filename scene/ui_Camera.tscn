@@ -60,10 +60,10 @@ text = "CAM 5"
 metadata/_edit_use_anchors_ = true
 
 [node name="CAM6" type="Button" parent="Sprite2D"]
-offset_left = -365.3323
-offset_top = 92.47666
-offset_right = -295.3323
-offset_bottom = 133.47665
+offset_left = 289.3617
+offset_top = 36.595726
+offset_right = 359.3617
+offset_bottom = 77.595726
 text = "CAM 6"
 metadata/_edit_use_anchors_ = true
 

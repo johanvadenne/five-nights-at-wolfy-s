@@ -2,14 +2,14 @@ extends Node3D
 
 @onready var left_door := $"../Left_Door"
 @onready var right_door := $"../Right_Door"
-@export var move_pos_door_open_y := 2.1
+@export var move_pos_door_open_y := 2.297
 @export var move_speed := 6.0
 @export var open: bool = true
 
 @onready var battery: ProgressBar= $"../UI_Battery/Battery"
 @onready var restaurant: Node3D = $".."
 
-var target_y := 2.1
+var target_y := 2.297
 
 func _ready():
 	left_door.position.y = move_pos_door_open_y
@@ -36,6 +36,6 @@ func open_door():
 	open=true
 
 func close_door():
-	target_y = 0
+	target_y = 0.042
 	restaurant.drain_energy_total += restaurant.drain_battery_per_second_porte
 	open=false
