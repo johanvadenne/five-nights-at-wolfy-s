@@ -1,6 +1,6 @@
 extends Node3D
 
-@export var position_marker_robot: Marker3D
+@export var current_marker: Marker3D
 @export var wait_timer_mouve := 1.0
 @export var wait_timer_attack := 1.0
 @export var nbr_max_wait_trip_moovement = 3
@@ -9,30 +9,31 @@ extends Node3D
 @export var probability_change_state = 0.5
 @export var probability_moove = 0.5
 
-@onready var mrk_scene: Marker3D = $"../Node3D_TeleportationPoint/Scene"
-@onready var mrk_salle_de_jeu: Marker3D = $"../Node3D_TeleportationPoint/SDJ"
-@onready var mrk_salle_a_manger: Marker3D = $"../Node3D_TeleportationPoint/SAM"
-@onready var mrk_entree: Marker3D = $"../Node3D_TeleportationPoint/Entree"
-@onready var mrk_chambre_froide: Marker3D = $"../Node3D_TeleportationPoint/CF"
-@onready var mrk_cuisine: Marker3D = $"../Node3D_TeleportationPoint/Cuisine"
-@onready var mrk_couloir_1: Marker3D = $"../Node3D_TeleportationPoint/C1"
-@onready var mrk_couloir_2: Marker3D = $"../Node3D_TeleportationPoint/C2"
-@onready var mrk_porte_droite: Marker3D = $"../Node3D_TeleportationPoint/PD"
-@onready var mrk_porte_gauche: Marker3D = $"../Node3D_TeleportationPoint/PG"
+@onready var mrk_scene: Marker3D = $"../Markers/Scene"
+@onready var mrk_salle_de_jeu: Marker3D = $"../Markers/SDJ"
+@onready var mrk_salle_a_manger: Marker3D = $"../Markers/SAM"
+@onready var mrk_entree: Marker3D = $"../Markers/Entree"
+@onready var mrk_local_technique: Marker3D = $"../Markers/LT"
+@onready var mrk_cuisine: Marker3D = $"../Markers/Cuisine"
+@onready var mrk_couloir_1: Marker3D = $"../Markers/C1"
+@onready var mrk_couloir_2: Marker3D = $"../Markers/C2"
+@onready var mrk_porte_droite: Marker3D = $"../Markers/PD"
+@onready var mrk_porte_gauche: Marker3D = $"../Markers/PG"
 
-@onready var n3d_porte_gauche: Node3D = $"../Left_Door"
-@onready var n3d_porte_droite: Node3D = $"../Right_Door"
+@onready var n3d_porte_gauche: Node3D = $"../../Left_Door"
+@onready var n3d_porte_droite: Node3D = $"../../Right_Door"
+@onready var robot_cold_room: Node3D = $"../../Robot_cold_room/Robot_Cold_Room"
 
 # chemin
 @onready var paths := { "position_marker_robots": {
 	mrk_scene : [mrk_salle_de_jeu, mrk_salle_a_manger, mrk_entree], 
-	mrk_salle_de_jeu : [mrk_salle_a_manger], 
+	mrk_salle_de_jeu : [mrk_salle_a_manger, mrk_local_technique], 
 	mrk_salle_a_manger : [mrk_scene, mrk_salle_de_jeu, mrk_entree, mrk_cuisine, mrk_couloir_1], 
 	mrk_entree : [mrk_scene, mrk_salle_a_manger], 
-	mrk_chambre_froide : [mrk_cuisine], 
-	mrk_cuisine : [mrk_salle_a_manger, mrk_chambre_froide, mrk_couloir_1], 
+	mrk_local_technique : [mrk_salle_de_jeu, mrk_couloir_2], 
+	mrk_cuisine : [mrk_salle_a_manger, mrk_couloir_1], 
 	mrk_couloir_1 : [mrk_salle_a_manger, mrk_cuisine, mrk_couloir_2, mrk_porte_gauche], 
-	mrk_couloir_2 : [mrk_couloir_1, mrk_porte_droite], 
+	mrk_couloir_2 : [mrk_couloir_1, mrk_porte_droite, mrk_local_technique], 
 	mrk_porte_droite : [mrk_couloir_2], 
 	mrk_porte_gauche : [mrk_couloir_1]
 	}
@@ -44,8 +45,8 @@ extends Node3D
 }
 
 @onready var objectif_attack_mrk: Array[Marker3D] = [mrk_porte_droite, mrk_porte_gauche]
-@onready var objectif_mouvement_mrk: Array[Marker3D] = [mrk_scene, mrk_salle_de_jeu, mrk_salle_a_manger, mrk_entree, mrk_chambre_froide, mrk_cuisine]
-@onready var mrk_screamer: Marker3D = $"../Node3D_TeleportationPoint/BDS"
+@onready var objectif_mouvement_mrk: Array[Marker3D] = [mrk_scene, mrk_salle_de_jeu, mrk_salle_a_manger, mrk_entree, mrk_local_technique, mrk_cuisine]
+@onready var mrk_screamer: Marker3D = $"../Markers/BDS"
 @onready var timer_mouvement: Timer = $Timer_Mouvement
 @onready var timer_attack: Timer = $Timer_Attack
 
@@ -56,6 +57,7 @@ enum type_state {NEUTRE, ATTACK, MOUVEMENT}
 var state: type_state
 
 func _ready() -> void:
+	robot_cold_room.eletric_meter_is_break.connect(stop_activity)
 	
 	state = type_state.ATTACK
 	init_timer()
@@ -85,8 +87,7 @@ func init_timer():
 		timer_attack.stop()
 
 func init_placement_robot():
-	position_marker_robot = mrk_scene
-	global_position = position_marker_robot.global_position
+	moove(mrk_scene)
 
 
 func _on_timer_mouvement_timeout() -> void:
@@ -106,17 +107,14 @@ func moove_robot():
 		if i == path_choose.size()-1:
 			change_state_robot(type_state.NEUTRE, true)
 			return
-		elif path_choose[i] == position_marker_robot:
+		elif path_choose[i] == current_marker:
 			futur_moove = path_choose[i+1]
 			break
-	
-	global_position = futur_moove.global_position
-	rotation = futur_moove.rotation
-	position_marker_robot = futur_moove
+	moove(futur_moove)
 
 
 func is_behind_a_door() -> bool:
-	return position_marker_robot_door.has(position_marker_robot)
+	return position_marker_robot_door.has(current_marker)
 		
 
 # la probabilité que le robot se déplace
@@ -136,11 +134,11 @@ func choose_moovement_and_generate_paths():
 		type_state.NEUTRE:
 			return
 		type_state.ATTACK:
-			all_paths = generate_paths(position_marker_robot,objectif_attack_mrk.pick_random(),[position_marker_robot])
+			all_paths = generate_paths(current_marker,objectif_attack_mrk.pick_random(),[current_marker])
 		type_state.MOUVEMENT:
 			var temp_objectif_mouvement_mrk := objectif_mouvement_mrk.duplicate(true)
-			temp_objectif_mouvement_mrk.erase(position_marker_robot)
-			all_paths = generate_paths(position_marker_robot,temp_objectif_mouvement_mrk.pick_random(),[position_marker_robot])
+			temp_objectif_mouvement_mrk.erase(current_marker)
+			all_paths = generate_paths(current_marker,temp_objectif_mouvement_mrk.pick_random(),[current_marker])
 		_:
 			return
 	
@@ -173,9 +171,7 @@ func _on_timer_attack_timeout() -> void:
 	
 	if attack():
 		if get_door().open:
-			global_position = mrk_screamer.global_position
-			rotation = mrk_screamer.rotation
-			position_marker_robot = mrk_screamer
+			moove(mrk_screamer)
 			timer_attack.stop()
 		else:
 			change_state_robot(type_state.MOUVEMENT)
@@ -211,4 +207,14 @@ func attack():
 		return true
 
 func get_door() -> Node3D:
-	return position_marker_robot_door[position_marker_robot]
+	return position_marker_robot_door[current_marker]
+
+
+func moove(marker: Marker3D):
+	global_position = marker.global_position
+	rotation = marker.rotation
+	current_marker = marker
+
+func stop_activity():
+	timer_mouvement.stop()
+	timer_attack.stop()

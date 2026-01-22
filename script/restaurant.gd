@@ -7,7 +7,8 @@ extends Node3D
 @export var move_pos_pad_display_y := 1
 @export var move_speed_pad_display_y := 15
 @export var on_ready_id_camera_actif := 0
-@export var degre_celcus_chambre_froide := -12
+@export var degre_celcus_chambre_froide_init := -12
+@export var degre_celcus_chambre_froide := degre_celcus_chambre_froide_init
 
 @export var drain_battery_per_second_defaut := 0.2
 @export var drain_battery_per_second_camera := 0.2
@@ -24,8 +25,10 @@ extends Node3D
 @onready var node3d_teleportation_point := $Node3D_TeleportationPoint
 @onready var plafond := $restaurant/Plafond
 @onready var light_Desktop := $LightDesktop
-@onready var label_degre := $Node3D/affiche_degre/SubViewport/Degre
-@onready var robot_1 := $robot_1
+@onready var label_degre := $Control_Temperature_Meter/affiche_degre/SubViewport/Degre
+@onready var robot_cold_room := $Robot_cold_room/Robot_Cold_Room
+@onready var button_up_meter_temperature : StaticBody3D = $Control_Temperature_Meter/up/up
+@onready var button_down_meter_temperature : StaticBody3D = $Control_Temperature_Meter/down/down
 
 
 # activation de fonction
@@ -50,11 +53,12 @@ var func_rotate_camera_bool: bool = true
 var zone_active_display_camera: bool = true
 var pad_is_visible: bool = false
 var pad_pos_y := -1.0
-enum click_button {UP, DOWN, NEUTRE}
+enum action_meter_temperature {UP, DOWN, NEUTRE, BREAK}
+var eletric_meter_is_break :bool = false
+var temperature_meter_is_break :bool = false
 
 func _ready():
-	interface.camera_selected.connect(_on_camera_selected)
-	robot_1.change_temp.connect(robot_change_temperature)
+	connexion()
 	init_pad()
 	plafond.visible = true
 	battery.value = 100
@@ -74,7 +78,12 @@ func _process(delta):
 	display_camera()
 	init(delta)
 	calcul_battery(delta)
-	
+
+func connexion():
+	interface.camera_selected.connect(_on_camera_selected)
+	robot_cold_room.change_temp.connect(robot_change_temperature)
+	robot_cold_room.eletric_meter_is_break.connect(no_battery)
+	robot_cold_room.temperature_meter_is_break.connect(lose_control_meter_temperature)
 
 func init_pad():
 	pad.set_position(Vector3(0,-1,-0.5)) # position tablette
@@ -97,7 +106,10 @@ func calcul_battery(delta: float):
 		light_Desktop.omni_range -= 10.0 * delta
 		light_Desktop.omni_range = max(light_Desktop.omni_range, 1.0)
 
-	
+func no_battery():
+	eletric_meter_is_break = true
+	battery.value = 0
+
 func init(delta):
 	# je ne peux pas bouger de gauche à droite si la tablette est activé
 	func_rotate_camera_bool = !pad_is_visible
@@ -196,20 +208,29 @@ func _on_input_event_tab(camera: Node, event: InputEvent, event_position: Vector
 
 func _input_event_down_degre(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.pressed:
-		update_affiche_degre(click_button.DOWN)
+		update_affiche_degre(action_meter_temperature.DOWN)
 
 
 func _input_event_up_degre(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.pressed:
-		update_affiche_degre(click_button.UP)
+		update_affiche_degre(action_meter_temperature.UP)
 
 func robot_change_temperature(step: int):
 	degre_celcus_chambre_froide+=step
 	update_affiche_degre()
 
-func update_affiche_degre(action: click_button = click_button.NEUTRE):
-	if action == click_button.UP:
-		degre_celcus_chambre_froide+=1
-	elif action == click_button.DOWN:
-		degre_celcus_chambre_froide-=1
-	label_degre.text = str(degre_celcus_chambre_froide) + "°"
+func update_affiche_degre(action: action_meter_temperature = action_meter_temperature.NEUTRE):
+	if temperature_meter_is_break:
+		label_degre.text = "XX°"
+	else:
+		if action == action_meter_temperature.UP:
+			degre_celcus_chambre_froide+=1
+		elif action == action_meter_temperature.DOWN:
+			degre_celcus_chambre_froide-=1
+		label_degre.text = str(degre_celcus_chambre_froide) + "°"
+
+func lose_control_meter_temperature():
+	temperature_meter_is_break = true
+	update_affiche_degre()
+	button_up_meter_temperature.input_ray_pickable = false
+	button_down_meter_temperature.input_ray_pickable = true

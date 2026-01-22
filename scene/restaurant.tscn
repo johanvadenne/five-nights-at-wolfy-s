@@ -35,7 +35,7 @@ albedo_color = Color(0, 0, 1, 1)
 material = SubResource("StandardMaterial3D_cc05c")
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_s8rc8"]
-viewport_path = NodePath("Node3D/affiche_degre/SubViewport")
+viewport_path = NodePath("Control_Temperature_Meter/affiche_degre/SubViewport")
 
 [sub_resource type="LabelSettings" id="LabelSettings_am8d0"]
 line_spacing = 0.0
@@ -112,65 +112,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.759, 1.6, 11.646)
 transform = Transform3D(-2.360415e-08, 0, -0.54, 0, 0.54, 0, 0.54, 0, -2.360415e-08, 0, 0, -1.068243)
 
 [node name="restaurant" parent="." instance=ExtResource("1_34gxl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.042800903, 0.048671722, -0.07351446)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.043, 0, -0.074)
 
 [node name="Plafond" type="MeshInstance3D" parent="restaurant"]
 transform = Transform3D(14.855, 0, 0, 0, 14.855, 0, 0, 0, 14.855, 0, 2.968339, 0)
 visible = false
 mesh = SubResource("BoxMesh_nd5ki")
 skeleton = NodePath("../..")
-
-[node name="wolky" parent="." instance=ExtResource("6_op3tj")]
-transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 1.069989, 0.05027342, -12.2774935)
-script = ExtResource("6_laarl")
-
-[node name="Timer_Mouvement" type="Timer" parent="wolky"]
-wait_time = 3.0
-autostart = true
-
-[node name="Timer_Attack" type="Timer" parent="wolky"]
-autostart = true
-
-[node name="robot_1" parent="." instance=ExtResource("5_3l3ff")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -13.981979, 0.00790292, 0.6084614)
-script = ExtResource("9_am8d0")
-
-[node name="Timer_changement_state" type="Timer" parent="robot_1"]
-
-[node name="Node3D_TeleportationPoint" type="Node3D" parent="."]
-
-[node name="Scene" type="Marker3D" parent="Node3D_TeleportationPoint"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07234979, 0, -12.078427)
-
-[node name="SDJ" type="Marker3D" parent="Node3D_TeleportationPoint"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.501297, 0, -9.676743)
-
-[node name="SAM" type="Marker3D" parent="Node3D_TeleportationPoint"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.265049, 0, -4.935753)
-
-[node name="Entree" type="Marker3D" parent="Node3D_TeleportationPoint"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.70387, 0, -10.603569)
-
-[node name="CF" type="Marker3D" parent="Node3D_TeleportationPoint"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.56307, 0, 0.6231842)
-
-[node name="Cuisine" type="Marker3D" parent="Node3D_TeleportationPoint"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.149868, 0, 0.6231842)
-
-[node name="C1" type="Marker3D" parent="Node3D_TeleportationPoint"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1370087, 0, 3.4663043)
-
-[node name="C2" type="Marker3D" parent="Node3D_TeleportationPoint"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7022514, 0, 4.5696054)
-
-[node name="PD" type="Marker3D" parent="Node3D_TeleportationPoint"]
-transform = Transform3D(0.25881907, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, 0.25881907, 4.669367, 0, 9.22826)
-
-[node name="BDS" type="Marker3D" parent="Node3D_TeleportationPoint"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7614045, 0, 10.023757)
-
-[node name="PG" type="Marker3D" parent="Node3D_TeleportationPoint"]
-transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, -3.2098546, 0, 9.24003)
 
 [node name="Left_Door" parent="." instance=ExtResource("7_irome")]
 transform = Transform3D(0.755, 0, 0, 0, 0.56, 0, 0, 0, 0.755, -2.3379436, 0.042319298, 9.707157)
@@ -207,35 +155,35 @@ shape = SubResource("BoxShape3D_nd5ki")
 [node name="burreau" parent="." instance=ExtResource("11_s8rc8")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.8273825, 0, 10.792875)
 
-[node name="Node3D" type="Node3D" parent="."]
+[node name="Control_Temperature_Meter" type="Node3D" parent="."]
 
-[node name="up" type="MeshInstance3D" parent="Node3D"]
+[node name="up" type="MeshInstance3D" parent="Control_Temperature_Meter"]
 transform = Transform3D(0.125, 0, 0, 0, 0.125, 0, 0, 0, 0.125, 1.3833148, 1.1774406, 10.351146)
 mesh = SubResource("BoxMesh_am8d0")
-skeleton = NodePath("StaticBody3D")
+skeleton = NodePath("up")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Node3D/up"]
+[node name="up" type="StaticBody3D" parent="Control_Temperature_Meter/up"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/up/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Control_Temperature_Meter/up/up"]
 shape = SubResource("BoxShape3D_dqd5h")
 
-[node name="down" type="MeshInstance3D" parent="Node3D"]
+[node name="down" type="MeshInstance3D" parent="Control_Temperature_Meter"]
 transform = Transform3D(0.125, 0, 0, 0, 0.125, 0, 0, 0, 0.125, 1.3833148, 1.0543525, 10.351146)
 mesh = SubResource("BoxMesh_3v1yq")
-skeleton = NodePath("StaticBody3D")
+skeleton = NodePath("down")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Node3D/down"]
+[node name="down" type="StaticBody3D" parent="Control_Temperature_Meter/down"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/down/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Control_Temperature_Meter/down/down"]
 shape = SubResource("BoxShape3D_dqd5h")
 
-[node name="affiche_degre" type="Sprite3D" parent="Node3D"]
+[node name="affiche_degre" type="Sprite3D" parent="Control_Temperature_Meter"]
 transform = Transform3D(0.06, 0, 0, 0, 0.06, 0, 0, 0, 0.06, 1.6650107, 1.1616073, 10.33902)
 texture = SubResource("ViewportTexture_s8rc8")
 
-[node name="SubViewport" type="SubViewport" parent="Node3D/affiche_degre"]
+[node name="SubViewport" type="SubViewport" parent="Control_Temperature_Meter/affiche_degre"]
 
-[node name="Degre" type="Label" parent="Node3D/affiche_degre/SubViewport"]
+[node name="Degre" type="Label" parent="Control_Temperature_Meter/affiche_degre/SubViewport"]
 offset_left = 10.0
 offset_top = 50.0
 offset_right = 567.0
@@ -243,10 +191,94 @@ offset_bottom = 626.0
 text = "-00°"
 label_settings = SubResource("LabelSettings_am8d0")
 
-[connection signal="timeout" from="wolky/Timer_Mouvement" to="wolky" method="_on_timer_mouvement_timeout"]
-[connection signal="timeout" from="wolky/Timer_Attack" to="wolky" method="_on_timer_attack_timeout"]
-[connection signal="timeout" from="robot_1/Timer_changement_state" to="robot_1" method="_on_timer_changement_state_timeout"]
+[node name="Wolky" type="Node3D" parent="."]
+
+[node name="Markers" type="Node3D" parent="Wolky"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00029993057, 0, 0.00029945374)
+
+[node name="Scene" type="Marker3D" parent="Wolky/Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07234979, 0, -12.078427)
+
+[node name="SDJ" type="Marker3D" parent="Wolky/Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.501297, 0, -9.676743)
+
+[node name="SAM" type="Marker3D" parent="Wolky/Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.265049, 0, -4.935753)
+
+[node name="Entree" type="Marker3D" parent="Wolky/Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.70387, 0, -10.603569)
+
+[node name="LT" type="Marker3D" parent="Wolky/Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5995655, 0, 2.0814476)
+
+[node name="Cuisine" type="Marker3D" parent="Wolky/Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.149868, 0, 0.6231842)
+
+[node name="C1" type="Marker3D" parent="Wolky/Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1370087, 0, 3.4663043)
+
+[node name="C2" type="Marker3D" parent="Wolky/Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7022514, 0, 4.5696054)
+
+[node name="PD" type="Marker3D" parent="Wolky/Markers"]
+transform = Transform3D(0.25881907, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, 0.25881907, 4.669367, 0, 9.22826)
+
+[node name="BDS" type="Marker3D" parent="Wolky/Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7614045, 0, 10.023757)
+
+[node name="PG" type="Marker3D" parent="Wolky/Markers"]
+transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, -3.2098546, 0, 9.24003)
+
+[node name="wolky" parent="Wolky" instance=ExtResource("6_op3tj")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 1.07, 0, -12.277)
+script = ExtResource("6_laarl")
+
+[node name="Timer_Mouvement" type="Timer" parent="Wolky/wolky"]
+wait_time = 3.0
+autostart = true
+
+[node name="Timer_Attack" type="Timer" parent="Wolky/wolky"]
+autostart = true
+
+[node name="Robot_cold_room" type="Node3D" parent="."]
+
+[node name="Node3D_Markers" type="Node3D" parent="Robot_cold_room"]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -13.981979, 0.00790292, 0.6084614)
+
+[node name="CF" type="Marker3D" parent="Robot_cold_room/Node3D_Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.135643, 0, 0.54260826)
+
+[node name="Cuisine" type="Marker3D" parent="Robot_cold_room/Node3D_Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.206955, 0, 0.54260826)
+
+[node name="C1" type="Marker3D" parent="Robot_cold_room/Node3D_Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.464815, 0, 8.681741)
+
+[node name="C2" type="Marker3D" parent="Robot_cold_room/Node3D_Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.08338, 0, 8.681741)
+
+[node name="LT" type="Marker3D" parent="Robot_cold_room/Node3D_Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.828552, 0, 4.065607)
+
+[node name="SM" type="Marker3D" parent="Robot_cold_room/Node3D_Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.54853, 0, 18.309101)
+
+[node name="Robot_Cold_Room" parent="Robot_cold_room" instance=ExtResource("5_3l3ff")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -13.981979, 0.00790292, 0.6084614)
+script = ExtResource("9_am8d0")
+
+[node name="Timer_changement_state" type="Timer" parent="Robot_cold_room/Robot_Cold_Room"]
+
+[node name="Timer_wake_up" type="Timer" parent="Robot_cold_room/Robot_Cold_Room"]
+
+[node name="Timer_Mouvevement" type="Timer" parent="Robot_cold_room/Robot_Cold_Room"]
+
 [connection signal="input_event" from="Node3D_door_button_left_door/Button_porte_gauche/StaticBody3D" to="Left_Door" method="_on_static_body_3d_input_event"]
 [connection signal="input_event" from="Node3D_door_button_right_door/Button_porte_right/StaticBody3D" to="Right_Door" method="_on_static_body_3d_input_event"]
-[connection signal="input_event" from="Node3D/up/StaticBody3D" to="." method="_input_event_up_degre"]
-[connection signal="input_event" from="Node3D/down/StaticBody3D" to="." method="_input_event_down_degre"]
+[connection signal="input_event" from="Control_Temperature_Meter/up/up" to="." method="_input_event_up_degre"]
+[connection signal="input_event" from="Control_Temperature_Meter/down/down" to="." method="_input_event_down_degre"]
+[connection signal="timeout" from="Wolky/wolky/Timer_Mouvement" to="Wolky/wolky" method="_on_timer_mouvement_timeout"]
+[connection signal="timeout" from="Wolky/wolky/Timer_Attack" to="Wolky/wolky" method="_on_timer_attack_timeout"]
+[connection signal="timeout" from="Robot_cold_room/Robot_Cold_Room/Timer_changement_state" to="Robot_cold_room/Robot_Cold_Room" method="_on_timer_changement_state_timeout"]
+[connection signal="timeout" from="Robot_cold_room/Robot_Cold_Room/Timer_wake_up" to="Robot_cold_room/Robot_Cold_Room" method="_on_timer_wake_up_timeout"]
+[connection signal="timeout" from="Robot_cold_room/Robot_Cold_Room/Timer_Mouvevement" to="Robot_cold_room/Robot_Cold_Room" method="_on_timer_mouvevement_timeout"]
