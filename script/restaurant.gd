@@ -27,8 +27,10 @@ extends Node3D
 @onready var light_Desktop := $LightDesktop
 @onready var label_degre := $Control_Temperature_Meter/affiche_degre/SubViewport/Degre
 @onready var polar := $Polar
+@onready var volt := $Volt
 @onready var button_up_meter_temperature : StaticBody3D = $Control_Temperature_Meter/up/up
 @onready var button_down_meter_temperature : StaticBody3D = $Control_Temperature_Meter/down/down
+@onready var talki_walki : MeshInstance3D = $restaurant/talki_walki
 
 
 # activation de fonction
@@ -45,9 +47,11 @@ var func_rotate_camera_bool: bool = true
 	$SubViewport/Camera3D_CAM7, 
 	$SubViewport/Camera3D_CAM8, 
 	$SubViewport/Camera3D_CAM9, 
-	$SubViewport/Camera3D_CAM10
+	$SubViewport/Camera3D_CAM10,
+	$SubViewport/Camera3D_CAM11,
 ]
 
+signal player_use_flash(camera: Camera3D)
 
 # autre
 var zone_active_display_camera: bool = true
@@ -73,6 +77,13 @@ func _ready():
 	
 	pass
 
+func _input(event: InputEvent) -> void:
+	if Input.is_action_just_pressed("Flash"):
+		if pad_is_visible:
+			for cam in cameras:
+				if cam.current == true:
+					player_use_flash.emit(cam)
+
 func _process(delta):
 	rotate_camera(delta)
 	display_camera()
@@ -84,6 +95,7 @@ func connexion():
 	polar.change_temp.connect(robot_change_temperature)
 	polar.eletric_meter_is_break.connect(no_battery)
 	polar.temperature_meter_is_break.connect(lose_control_meter_temperature)
+	volt.volte_in_activity.connect(active_talki_walki)
 
 func init_pad():
 	pad.set_position(Vector3(0,-1,-0.5)) # position tablette
@@ -234,3 +246,9 @@ func lose_control_meter_temperature():
 	update_affiche_degre()
 	button_up_meter_temperature.input_ray_pickable = false
 	button_down_meter_temperature.input_ray_pickable = true
+
+func active_talki_walki(volt_is_in_activity):
+	if volt_is_in_activity:
+		talki_walki.mesh.material.albedo_color = Color(255,255,0)
+	else:
+		talki_walki.mesh.material.albedo_color = Color(255,255,255)

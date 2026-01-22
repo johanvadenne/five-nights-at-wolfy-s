@@ -99,6 +99,14 @@ offset_bottom = -207.58452
 text = "CAM 10"
 metadata/_edit_use_anchors_ = true
 
+[node name="CAM11" type="Button" parent="Sprite2D"]
+offset_left = 81.70218
+offset_top = 101.27663
+offset_right = 151.70218
+offset_bottom = 142.27663
+text = "CAM 11"
+metadata/_edit_use_anchors_ = true
+
 [connection signal="pressed" from="Sprite2D/CAM1" to="." method="_pressed" binds= [0]]
 [connection signal="pressed" from="Sprite2D/CAM2" to="." method="_pressed" binds= [1]]
 [connection signal="pressed" from="Sprite2D/CAM3" to="." method="_pressed" binds= [2]]
@@ -109,3 +117,4 @@ metadata/_edit_use_anchors_ = true
 [connection signal="pressed" from="Sprite2D/CAM8" to="." method="_pressed" binds= [7]]
 [connection signal="pressed" from="Sprite2D/CAM9" to="." method="_pressed" binds= [8]]
 [connection signal="pressed" from="Sprite2D/CAM10" to="." method="_pressed" binds= [9]]
+[connection signal="pressed" from="Sprite2D/CAM11" to="." method="_pressed" binds= [10]]

@@ -15,6 +15,7 @@ extends Node3D
 @onready var mrk_entree: Marker3D = $"../Markers/Entree"
 @onready var mrk_local_technique: Marker3D = $"../Markers/LT"
 @onready var mrk_cuisine: Marker3D = $"../Markers/Cuisine"
+@onready var mrk_wc: Marker3D = $"../Markers/WC"
 @onready var mrk_couloir_1: Marker3D = $"../Markers/C1"
 @onready var mrk_couloir_2: Marker3D = $"../Markers/C2"
 @onready var mrk_porte_droite: Marker3D = $"../Markers/PD"
@@ -28,12 +29,13 @@ extends Node3D
 @onready var paths := { "position_marker_robots": {
 	mrk_scene : [mrk_salle_de_jeu, mrk_salle_a_manger, mrk_entree], 
 	mrk_salle_de_jeu : [mrk_salle_a_manger, mrk_local_technique], 
-	mrk_salle_a_manger : [mrk_scene, mrk_salle_de_jeu, mrk_entree, mrk_cuisine, mrk_couloir_1], 
+	mrk_salle_a_manger : [mrk_scene, mrk_salle_de_jeu, mrk_entree, mrk_cuisine, mrk_couloir_1, mrk_wc], 
 	mrk_entree : [mrk_scene, mrk_salle_a_manger], 
 	mrk_local_technique : [mrk_salle_de_jeu, mrk_couloir_2], 
 	mrk_cuisine : [mrk_salle_a_manger, mrk_couloir_1], 
+	mrk_wc : [mrk_couloir_2, mrk_salle_a_manger],
 	mrk_couloir_1 : [mrk_salle_a_manger, mrk_cuisine, mrk_couloir_2, mrk_porte_gauche], 
-	mrk_couloir_2 : [mrk_couloir_1, mrk_porte_droite, mrk_local_technique], 
+	mrk_couloir_2 : [mrk_couloir_1, mrk_porte_droite, mrk_local_technique, mrk_wc], 
 	mrk_porte_droite : [mrk_couloir_2], 
 	mrk_porte_gauche : [mrk_couloir_1]
 	}
@@ -45,7 +47,7 @@ extends Node3D
 }
 
 @onready var objectif_attack_mrk: Array[Marker3D] = [mrk_porte_droite, mrk_porte_gauche]
-@onready var objectif_mouvement_mrk: Array[Marker3D] = [mrk_scene, mrk_salle_de_jeu, mrk_salle_a_manger, mrk_entree, mrk_local_technique, mrk_cuisine]
+@onready var objectif_mouvement_mrk: Array[Marker3D] = [mrk_wc, mrk_scene, mrk_salle_de_jeu, mrk_salle_a_manger, mrk_entree, mrk_local_technique, mrk_cuisine]
 @onready var mrk_screamer: Marker3D = $"../Markers/BDS"
 @onready var timer_mouvement: Timer = $Timer_Mouvement
 @onready var timer_attack: Timer = $Timer_Attack

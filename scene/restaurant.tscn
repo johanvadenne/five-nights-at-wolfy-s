@@ -1,10 +1,11 @@
-[gd_scene load_steps=23 format=3 uid="uid://beqf7yps70vgr"]
+[gd_scene load_steps=27 format=3 uid="uid://beqf7yps70vgr"]
 
 [ext_resource type="PackedScene" uid="uid://cf3knbp736jxp" path="res://3D/restaurant.fbx" id="1_34gxl"]
 [ext_resource type="Script" uid="uid://bieub7tvgedeh" path="res://script/restaurant.gd" id="1_rpdjg"]
 [ext_resource type="PackedScene" uid="uid://cgl4a6a2mopif" path="res://scene/ui_battery.tscn" id="3_nd5ki"]
 [ext_resource type="PackedScene" uid="uid://dvnmbypg4gw4o" path="res://scene/ui_Camera.tscn" id="4_bm66k"]
 [ext_resource type="PackedScene" uid="uid://drar65jmr6kar" path="res://scene/tablette.tscn" id="4_nd5ki"]
+[ext_resource type="PackedScene" uid="uid://bbr5lk7weuqwi" path="res://3D/robot.fbx" id="5_3l3ff"]
 [ext_resource type="Script" uid="uid://b4d6vfdcb6tvf" path="res://script/wolky.gd" id="6_laarl"]
 [ext_resource type="PackedScene" uid="uid://wsypmut0e27i" path="res://3D/wolky.fbx" id="6_op3tj"]
 [ext_resource type="PackedScene" uid="uid://d4kxlkb26uaqt" path="res://3D/porte_grille.fbx" id="7_irome"]
@@ -12,9 +13,15 @@
 [ext_resource type="Script" uid="uid://c46lq87jkuuhw" path="res://script/door_button.gd" id="9_nd5ki"]
 [ext_resource type="PackedScene" uid="uid://bxvbe8ijjuo44" path="res://3D/Polar.fbx" id="11_dqd5h"]
 [ext_resource type="PackedScene" uid="uid://4m888ncmji0q" path="res://3D/burreau.fbx" id="11_s8rc8"]
+[ext_resource type="Script" uid="uid://biqamybj0ys8e" path="res://script/volte.gd" id="13_cc05c"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_nd5ki"]
 size = Vector3(1.995, 0.001, 2.145)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3v1yq"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_hu0ma"]
+material = SubResource("StandardMaterial3D_3v1yq")
 
 [sub_resource type="BoxMesh" id="BoxMesh_pa824"]
 
@@ -43,6 +50,22 @@ font_size = 267
 
 [node name="Restaurant" type="Node3D"]
 script = ExtResource("1_rpdjg")
+
+[node name="restaurant" parent="." instance=ExtResource("1_34gxl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.043, 0, -0.074)
+
+[node name="Plafond" type="MeshInstance3D" parent="restaurant"]
+transform = Transform3D(14.855, 0, 0, 0, 14.855, 0, 0, 0, 14.855, 0, 2.968339, 0)
+visible = false
+mesh = SubResource("BoxMesh_nd5ki")
+skeleton = NodePath("../..")
+
+[node name="burreau" parent="restaurant" instance=ExtResource("11_s8rc8")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.7843825, 0, 10.866876)
+
+[node name="talki_walki" type="MeshInstance3D" parent="restaurant"]
+transform = Transform3D(0.21, 0, 0, 0, 0.21, 0, 0, 0, 0.21, 0, 1.1101128, 10.51148)
+mesh = SubResource("BoxMesh_hu0ma")
 
 [node name="UI_Battery" parent="." instance=ExtResource("3_nd5ki")]
 
@@ -105,20 +128,16 @@ transform = Transform3D(0.66942847, 0, -0.7428765, 0, 1, 0, 0.7428765, 0, 0.6694
 
 [node name="OmniLight3D" type="OmniLight3D" parent="SubViewport/Camera3D_CAM10"]
 
+[node name="Camera3D_CAM11" type="Camera3D" parent="SubViewport"]
+transform = Transform3D(0.9653861, 0, -0.2608252, 0, 1, 0, 0.2608252, 0, 0.9653861, 3.033453, 1.6181085, 1.4260588)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="SubViewport/Camera3D_CAM11"]
+
 [node name="Camera3D_player" type="Camera3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.759, 1.6, 11.646)
 
 [node name="Tablette" parent="Camera3D_player" instance=ExtResource("4_nd5ki")]
 transform = Transform3D(-2.360415e-08, 0, -0.54, 0, 0.54, 0, 0.54, 0, -2.360415e-08, 0, 0, -1.068243)
-
-[node name="restaurant" parent="." instance=ExtResource("1_34gxl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.043, 0, -0.074)
-
-[node name="Plafond" type="MeshInstance3D" parent="restaurant"]
-transform = Transform3D(14.855, 0, 0, 0, 14.855, 0, 0, 0, 14.855, 0, 2.968339, 0)
-visible = false
-mesh = SubResource("BoxMesh_nd5ki")
-skeleton = NodePath("../..")
 
 [node name="Left_Door" parent="." instance=ExtResource("7_irome")]
 transform = Transform3D(0.755, 0, 0, 0, 0.56, 0, 0, 0, 0.755, -2.3379436, 0.042319298, 9.707157)
@@ -151,9 +170,6 @@ mesh = SubResource("BoxMesh_pa824")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D_door_button_right_door/Button_porte_right/StaticBody3D"]
 shape = SubResource("BoxShape3D_nd5ki")
-
-[node name="burreau" parent="." instance=ExtResource("11_s8rc8")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.8273825, 0, 10.792875)
 
 [node name="Control_Temperature_Meter" type="Node3D" parent="."]
 
@@ -229,6 +245,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7614045, 0, 10.023757)
 [node name="PG" type="Marker3D" parent="Wolky/Markers"]
 transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, -3.2098546, 0, 9.24003)
 
+[node name="WC" type="Marker3D" parent="Wolky/Markers"]
+transform = Transform3D(0.9807444, 0, 0.19529569, 0, 1, 0, -0.19529569, 0, 0.9807444, 3.104065, 0, -1.0013123)
+
 [node name="wolky" parent="Wolky" instance=ExtResource("6_op3tj")]
 transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 1.07, 0, -12.277)
 script = ExtResource("6_laarl")
@@ -268,10 +287,24 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.54853, 0, 18.309101)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.74952, 0, 0.5002618)
 
 [node name="Timer_changement_state" type="Timer" parent="Polar/Polar"]
-
-[node name="Timer_wake_up" type="Timer" parent="Polar/Polar"]
+one_shot = true
 
 [node name="Timer_Mouvevement" type="Timer" parent="Polar/Polar"]
+one_shot = true
+
+[node name="Volt" type="Node3D" parent="."]
+script = ExtResource("13_cc05c")
+
+[node name="robot" parent="Volt" instance=ExtResource("5_3l3ff")]
+transform = Transform3D(-0.47345772, 0, -0.10517985, 0, 0.485, 0, 0.10517985, 0, -0.47345772, 12.02214, 0, 3.9558182)
+
+[node name="Timer_activity" type="Timer" parent="Volt"]
+one_shot = true
+
+[node name="Markers" type="Node3D" parent="Volt"]
+
+[node name="Base" type="Marker3D" parent="Volt/Markers"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12.131949, 0, 4.2056656)
 
 [connection signal="input_event" from="Node3D_door_button_left_door/Button_porte_gauche/StaticBody3D" to="Left_Door" method="_on_static_body_3d_input_event"]
 [connection signal="input_event" from="Node3D_door_button_right_door/Button_porte_right/StaticBody3D" to="Right_Door" method="_on_static_body_3d_input_event"]
@@ -280,5 +313,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.74952, 0, 0.5002618)
 [connection signal="timeout" from="Wolky/wolky/Timer_Mouvement" to="Wolky/wolky" method="_on_timer_mouvement_timeout"]
 [connection signal="timeout" from="Wolky/wolky/Timer_Attack" to="Wolky/wolky" method="_on_timer_attack_timeout"]
 [connection signal="timeout" from="Polar/Polar/Timer_changement_state" to="Polar" method="_on_timer_changement_state_timeout"]
-[connection signal="timeout" from="Polar/Polar/Timer_wake_up" to="Polar" method="_on_timer_wake_up_timeout"]
 [connection signal="timeout" from="Polar/Polar/Timer_Mouvevement" to="Polar" method="_on_timer_mouvevement_timeout"]
+[connection signal="timeout" from="Volt/Timer_activity" to="Volt" method="_on_timer_activity_timeout"]

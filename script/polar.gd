@@ -1,14 +1,14 @@
 extends Node3D
 
-@export var wait_timer_changement_stats := 1.0
-@export var probability_change_state := 0.5
-@export var probability_moove := 0.5
+@export var max_time_out_changement_stats := 10
+@export var min_time_out_changement_stats := 5
+@export var min_time_out_mouvement := 5
+@export var max_time_out_mouvement := 10
 @export var max_changement_temperature := 5
 @export var min_changement_temperature := -5
-@export var nbr_max_wait_trip_change_state := 3
-@export var nbr_max_wait_trip_moovement := 3
+@export var wait_variation_temperature = 3
 @export var step_changement_temperature := 1
-@export var time_defrosting_init := 5
+@export var time_defrosting_init := 10
 @export var time_defrosting := time_defrosting_init
 
 @onready var restaurant :Node3D = $".."
@@ -28,6 +28,7 @@ var arraw_states: Array[states] = [states.HOT, states.FREEZE, states.NEUTRE]
 var actuel_state: states = states.NEUTRE
 var temperature_changement = 0
 var trip := 0
+var time_valid := 0.0
 
 signal change_temp(step: int)
 signal eletric_meter_is_break()
@@ -35,22 +36,30 @@ signal temperature_meter_is_break()
 
 func _ready() -> void:
 	moove(chambre_froide)
-	
 	timer_changement_state.start()
 	timer_wake_up.start()
 	timer_Mouvevement.stop()
 
 
+func _process(delta: float) -> void:
+
+	if restaurant.degre_celcus_chambre_froide != restaurant.degre_celcus_chambre_froide_init:
+		time_valid += delta
+		if time_valid >= time_defrosting_init:
+			print("Condition vraie pendant 10s")
+			attack()
+	else:
+		time_valid = 0.0
+
+
 func _on_timer_changement_state_timeout() -> void:
 	
-	if probability_change_state >= randf() or trip >= nbr_max_wait_trip_change_state:
-		actuel_state = arraw_states.pick_random()
-		temperature_changement = randi_range(min_changement_temperature,max_changement_temperature)
-		trip=0
-		change_temperature()
-		timer_changement_state.stop()
-	else:
-		trip+=1
+	await wait(randf_range(min_time_out_changement_stats,max_time_out_changement_stats))
+	timer_changement_state.stop()
+	actuel_state = arraw_states.pick_random()
+	temperature_changement = randi_range(min_changement_temperature,max_changement_temperature)
+	await change_temperature()
+	timer_changement_state.start()
 
 func change_temperature():
 	
@@ -64,21 +73,12 @@ func change_temperature():
 			change_temp.emit(step)
 			temperature_changement+=step
 		
-		await wait(1)
+		await wait(wait_variation_temperature)
 	
 	timer_changement_state.start()
 
 func wait(duration):  
 	await get_tree().create_timer(duration, false, false, true).timeout
-
-
-func _on_timer_wake_up_timeout() -> void:
-	if restaurant.degre_celcus_chambre_froide != restaurant.degre_celcus_chambre_froide_init:
-		time_defrosting-=1
-		if time_defrosting <= 0:
-			attack()
-	else:
-		time_defrosting=time_defrosting_init
 
 
 func attack():
@@ -89,9 +89,9 @@ func attack():
 	timer_Mouvevement.start()
 
 func _on_timer_mouvevement_timeout() -> void:
-	
-	if probability_moovement():
-		next_moove()
+	await wait(randf_range(min_time_out_mouvement,max_time_out_mouvement))
+	next_moove()
+	timer_Mouvevement.start()
 
 func next_moove():
 	for i in moovement_attack_electric_meter.size():
@@ -117,11 +117,3 @@ func moove(marker: Marker3D):
 	robot_polar.global_position = marker.global_position
 	robot_polar.rotation = marker.rotation
 	current_marker = marker
-
-func probability_moovement() -> bool:
-	if trip < nbr_max_wait_trip_moovement and probability_moove >= randf():
-		trip += 1
-		return false
-	else:
-		trip = 0
-		return true
