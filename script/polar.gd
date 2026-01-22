@@ -4,21 +4,22 @@ extends Node3D
 @export var probability_change_state := 0.5
 @export var probability_moove := 0.5
 @export var max_changement_temperature := 5
-@export var min_changement_temperature := 2
+@export var min_changement_temperature := -5
 @export var nbr_max_wait_trip_change_state := 3
 @export var nbr_max_wait_trip_moovement := 3
 @export var step_changement_temperature := 1
 @export var time_defrosting_init := 5
 @export var time_defrosting := time_defrosting_init
 
-@onready var restaurant :Node3D = $"../.."
-@onready var timer_changement_state :Timer = $Timer_changement_state
-@onready var timer_wake_up :Timer = $Timer_wake_up
-@onready var timer_Mouvevement :Timer = $Timer_Mouvevement
-@onready var chambre_froide :Marker3D = $"../Node3D_Markers/CF"
-@onready var Local_technique :Marker3D = $"../Node3D_Markers/LT"
-@onready var surveillance_room :Marker3D = $"../Node3D_Markers/SM"
-@onready var moovement_attack_electric_meter: Array[Marker3D] = [chambre_froide,$"../Node3D_Markers/Cuisine", $"../Node3D_Markers/C1", $"../Node3D_Markers/C2", Local_technique]
+@onready var restaurant :Node3D = $".."
+@onready var robot_polar :Node3D = $Polar
+@onready var timer_changement_state :Timer = $Polar/Timer_changement_state
+@onready var timer_wake_up :Timer = $Polar/Timer_wake_up
+@onready var timer_Mouvevement :Timer = $Polar/Timer_Mouvevement
+@onready var chambre_froide :Marker3D = $Node3D_Markers/CF
+@onready var Local_technique :Marker3D = $Node3D_Markers/LT
+@onready var surveillance_room :Marker3D = $Node3D_Markers/SM
+@onready var moovement_attack_electric_meter: Array[Marker3D] = [chambre_froide,$Node3D_Markers/Cuisine, $Node3D_Markers/C1, $Node3D_Markers/C2, Local_technique]
 
 var current_marker: Marker3D
 
@@ -38,7 +39,6 @@ func _ready() -> void:
 	timer_changement_state.start()
 	timer_wake_up.start()
 	timer_Mouvevement.stop()
-	$Timer_changement_state.start()
 
 
 func _on_timer_changement_state_timeout() -> void:
@@ -48,7 +48,7 @@ func _on_timer_changement_state_timeout() -> void:
 		temperature_changement = randi_range(min_changement_temperature,max_changement_temperature)
 		trip=0
 		change_temperature()
-		$Timer_changement_state.stop()
+		timer_changement_state.stop()
 	else:
 		trip+=1
 
@@ -60,13 +60,13 @@ func change_temperature():
 			change_temp.emit(step)
 			temperature_changement-=step
 		elif temperature_changement < 0:
-			var step: int = max(step_changement_temperature, temperature_changement)
+			var step: int = max(-step_changement_temperature, temperature_changement)
 			change_temp.emit(step)
 			temperature_changement+=step
 		
 		await wait(1)
 	
-	$Timer_changement_state.start()
+	timer_changement_state.start()
 
 func wait(duration):  
 	await get_tree().create_timer(duration, false, false, true).timeout
@@ -114,8 +114,8 @@ func screamer():
 	moove(surveillance_room)
 
 func moove(marker: Marker3D):
-	global_position = marker.global_position
-	rotation = marker.rotation
+	robot_polar.global_position = marker.global_position
+	robot_polar.rotation = marker.rotation
 	current_marker = marker
 
 func probability_moovement() -> bool:

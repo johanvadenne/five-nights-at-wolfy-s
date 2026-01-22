@@ -22,7 +22,7 @@ extends Node3D
 
 @onready var n3d_porte_gauche: Node3D = $"../../Left_Door"
 @onready var n3d_porte_droite: Node3D = $"../../Right_Door"
-@onready var robot_cold_room: Node3D = $"../../Robot_cold_room/Robot_Cold_Room"
+@onready var polar: Node3D = $"../../Polar"
 
 # chemin
 @onready var paths := { "position_marker_robots": {
@@ -57,7 +57,7 @@ enum type_state {NEUTRE, ATTACK, MOUVEMENT}
 var state: type_state
 
 func _ready() -> void:
-	robot_cold_room.eletric_meter_is_break.connect(stop_activity)
+	polar.eletric_meter_is_break.connect(stop_activity)
 	
 	state = type_state.ATTACK
 	init_timer()

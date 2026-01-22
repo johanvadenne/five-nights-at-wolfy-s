@@ -5,12 +5,12 @@
 [ext_resource type="PackedScene" uid="uid://cgl4a6a2mopif" path="res://scene/ui_battery.tscn" id="3_nd5ki"]
 [ext_resource type="PackedScene" uid="uid://dvnmbypg4gw4o" path="res://scene/ui_Camera.tscn" id="4_bm66k"]
 [ext_resource type="PackedScene" uid="uid://drar65jmr6kar" path="res://scene/tablette.tscn" id="4_nd5ki"]
-[ext_resource type="PackedScene" uid="uid://bbr5lk7weuqwi" path="res://3D/robot.fbx" id="5_3l3ff"]
-[ext_resource type="Script" uid="uid://b4d6vfdcb6tvf" path="res://script/robot.gd" id="6_laarl"]
+[ext_resource type="Script" uid="uid://b4d6vfdcb6tvf" path="res://script/wolky.gd" id="6_laarl"]
 [ext_resource type="PackedScene" uid="uid://wsypmut0e27i" path="res://3D/wolky.fbx" id="6_op3tj"]
 [ext_resource type="PackedScene" uid="uid://d4kxlkb26uaqt" path="res://3D/porte_grille.fbx" id="7_irome"]
-[ext_resource type="Script" uid="uid://b3vptbh67k3mc" path="res://script/robot_chambre_froide.gd" id="9_am8d0"]
+[ext_resource type="Script" uid="uid://b3vptbh67k3mc" path="res://script/polar.gd" id="9_am8d0"]
 [ext_resource type="Script" uid="uid://c46lq87jkuuhw" path="res://script/door_button.gd" id="9_nd5ki"]
+[ext_resource type="PackedScene" uid="uid://bxvbe8ijjuo44" path="res://3D/Polar.fbx" id="11_dqd5h"]
 [ext_resource type="PackedScene" uid="uid://4m888ncmji0q" path="res://3D/burreau.fbx" id="11_s8rc8"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_nd5ki"]
@@ -240,38 +240,38 @@ autostart = true
 [node name="Timer_Attack" type="Timer" parent="Wolky/wolky"]
 autostart = true
 
-[node name="Robot_cold_room" type="Node3D" parent="."]
-
-[node name="Node3D_Markers" type="Node3D" parent="Robot_cold_room"]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -13.981979, 0.00790292, 0.6084614)
-
-[node name="CF" type="Marker3D" parent="Robot_cold_room/Node3D_Markers"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.135643, 0, 0.54260826)
-
-[node name="Cuisine" type="Marker3D" parent="Robot_cold_room/Node3D_Markers"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.206955, 0, 0.54260826)
-
-[node name="C1" type="Marker3D" parent="Robot_cold_room/Node3D_Markers"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.464815, 0, 8.681741)
-
-[node name="C2" type="Marker3D" parent="Robot_cold_room/Node3D_Markers"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.08338, 0, 8.681741)
-
-[node name="LT" type="Marker3D" parent="Robot_cold_room/Node3D_Markers"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.828552, 0, 4.065607)
-
-[node name="SM" type="Marker3D" parent="Robot_cold_room/Node3D_Markers"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.54853, 0, 18.309101)
-
-[node name="Robot_Cold_Room" parent="Robot_cold_room" instance=ExtResource("5_3l3ff")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -13.981979, 0.00790292, 0.6084614)
+[node name="Polar" type="Node3D" parent="."]
 script = ExtResource("9_am8d0")
 
-[node name="Timer_changement_state" type="Timer" parent="Robot_cold_room/Robot_Cold_Room"]
+[node name="Node3D_Markers" type="Node3D" parent="Polar"]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -13.981979, 0.00790292, 0.6084614)
 
-[node name="Timer_wake_up" type="Timer" parent="Robot_cold_room/Robot_Cold_Room"]
+[node name="CF" type="Marker3D" parent="Polar/Node3D_Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.135643, 0, 0.54260826)
 
-[node name="Timer_Mouvevement" type="Timer" parent="Robot_cold_room/Robot_Cold_Room"]
+[node name="Cuisine" type="Marker3D" parent="Polar/Node3D_Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.206955, 0, 0.54260826)
+
+[node name="C1" type="Marker3D" parent="Polar/Node3D_Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.464815, 0, 8.681741)
+
+[node name="C2" type="Marker3D" parent="Polar/Node3D_Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.08338, 0, 8.681741)
+
+[node name="LT" type="Marker3D" parent="Polar/Node3D_Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.828552, 0, 4.065607)
+
+[node name="SM" type="Marker3D" parent="Polar/Node3D_Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.54853, 0, 18.309101)
+
+[node name="Polar" parent="Polar" instance=ExtResource("11_dqd5h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.74952, 0, 0.5002618)
+
+[node name="Timer_changement_state" type="Timer" parent="Polar/Polar"]
+
+[node name="Timer_wake_up" type="Timer" parent="Polar/Polar"]
+
+[node name="Timer_Mouvevement" type="Timer" parent="Polar/Polar"]
 
 [connection signal="input_event" from="Node3D_door_button_left_door/Button_porte_gauche/StaticBody3D" to="Left_Door" method="_on_static_body_3d_input_event"]
 [connection signal="input_event" from="Node3D_door_button_right_door/Button_porte_right/StaticBody3D" to="Right_Door" method="_on_static_body_3d_input_event"]
@@ -279,6 +279,6 @@ script = ExtResource("9_am8d0")
 [connection signal="input_event" from="Control_Temperature_Meter/down/down" to="." method="_input_event_down_degre"]
 [connection signal="timeout" from="Wolky/wolky/Timer_Mouvement" to="Wolky/wolky" method="_on_timer_mouvement_timeout"]
 [connection signal="timeout" from="Wolky/wolky/Timer_Attack" to="Wolky/wolky" method="_on_timer_attack_timeout"]
-[connection signal="timeout" from="Robot_cold_room/Robot_Cold_Room/Timer_changement_state" to="Robot_cold_room/Robot_Cold_Room" method="_on_timer_changement_state_timeout"]
-[connection signal="timeout" from="Robot_cold_room/Robot_Cold_Room/Timer_wake_up" to="Robot_cold_room/Robot_Cold_Room" method="_on_timer_wake_up_timeout"]
-[connection signal="timeout" from="Robot_cold_room/Robot_Cold_Room/Timer_Mouvevement" to="Robot_cold_room/Robot_Cold_Room" method="_on_timer_mouvevement_timeout"]
+[connection signal="timeout" from="Polar/Polar/Timer_changement_state" to="Polar" method="_on_timer_changement_state_timeout"]
+[connection signal="timeout" from="Polar/Polar/Timer_wake_up" to="Polar" method="_on_timer_wake_up_timeout"]
+[connection signal="timeout" from="Polar/Polar/Timer_Mouvevement" to="Polar" method="_on_timer_mouvevement_timeout"]

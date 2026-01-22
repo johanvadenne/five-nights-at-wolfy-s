@@ -26,7 +26,7 @@ extends Node3D
 @onready var plafond := $restaurant/Plafond
 @onready var light_Desktop := $LightDesktop
 @onready var label_degre := $Control_Temperature_Meter/affiche_degre/SubViewport/Degre
-@onready var robot_cold_room := $Robot_cold_room/Robot_Cold_Room
+@onready var polar := $Polar
 @onready var button_up_meter_temperature : StaticBody3D = $Control_Temperature_Meter/up/up
 @onready var button_down_meter_temperature : StaticBody3D = $Control_Temperature_Meter/down/down
 
@@ -81,9 +81,9 @@ func _process(delta):
 
 func connexion():
 	interface.camera_selected.connect(_on_camera_selected)
-	robot_cold_room.change_temp.connect(robot_change_temperature)
-	robot_cold_room.eletric_meter_is_break.connect(no_battery)
-	robot_cold_room.temperature_meter_is_break.connect(lose_control_meter_temperature)
+	polar.change_temp.connect(robot_change_temperature)
+	polar.eletric_meter_is_break.connect(no_battery)
+	polar.temperature_meter_is_break.connect(lose_control_meter_temperature)
 
 func init_pad():
 	pad.set_position(Vector3(0,-1,-0.5)) # position tablette
