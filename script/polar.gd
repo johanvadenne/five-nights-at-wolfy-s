@@ -29,6 +29,7 @@ var actuel_state: states = states.NEUTRE
 var temperature_changement = 0
 var trip := 0
 var time_valid := 0.0
+var check_temperature := true
 
 signal change_temp(step: int)
 signal eletric_meter_is_break()
@@ -37,16 +38,15 @@ signal temperature_meter_is_break()
 func _ready() -> void:
 	moove(chambre_froide)
 	timer_changement_state.start()
-	timer_wake_up.start()
 	timer_Mouvevement.stop()
 
 
 func _process(delta: float) -> void:
 
-	if restaurant.degre_celcus_chambre_froide != restaurant.degre_celcus_chambre_froide_init:
+	if restaurant.degre_celcus_chambre_froide != restaurant.degre_celcus_chambre_froide_init and check_temperature:
 		time_valid += delta
 		if time_valid >= time_defrosting_init:
-			print("Condition vraie pendant 10s")
+			check_temperature = false
 			attack()
 	else:
 		time_valid = 0.0
@@ -85,7 +85,6 @@ func attack():
 	trip=0
 	temperature_meter_is_break.emit()
 	timer_changement_state.stop()
-	timer_wake_up.stop()
 	timer_Mouvevement.start()
 
 func _on_timer_mouvevement_timeout() -> void:
@@ -104,7 +103,6 @@ func next_moove():
 func break_eletric_meter():
 	trip=0
 	timer_changement_state.stop()
-	timer_wake_up.stop()
 	timer_Mouvevement.stop()
 	eletric_meter_is_break.emit()
 	await wait(randi_range(4,10))
