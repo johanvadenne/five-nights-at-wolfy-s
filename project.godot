@@ -13,7 +13,14 @@ config_version=5
 config/name="five-nights-at-wolky's"
 run/main_scene="uid://beqf7yps70vgr"
 config/features=PackedStringArray("4.5", "GL Compatibility")
+boot_splash/bg_color=Color(0, 0, 0, 1)
 config/icon="res://icon.svg"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/mode=3
 
 [dotnet]
 

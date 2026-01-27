@@ -9,21 +9,22 @@ extends Node3D
 @export var probability_change_state = 0.5
 @export var probability_moove = 0.5
 
-@onready var mrk_scene: Marker3D = $"../Markers/Scene"
-@onready var mrk_salle_de_jeu: Marker3D = $"../Markers/SDJ"
-@onready var mrk_salle_a_manger: Marker3D = $"../Markers/SAM"
-@onready var mrk_entree: Marker3D = $"../Markers/Entree"
-@onready var mrk_local_technique: Marker3D = $"../Markers/LT"
-@onready var mrk_cuisine: Marker3D = $"../Markers/Cuisine"
-@onready var mrk_wc: Marker3D = $"../Markers/WC"
-@onready var mrk_couloir_1: Marker3D = $"../Markers/C1"
-@onready var mrk_couloir_2: Marker3D = $"../Markers/C2"
-@onready var mrk_porte_droite: Marker3D = $"../Markers/PD"
-@onready var mrk_porte_gauche: Marker3D = $"../Markers/PG"
+@onready var mrk_scene: Marker3D = $Markers/Scene
+@onready var mrk_salle_de_jeu: Marker3D = $Markers/SDJ
+@onready var mrk_salle_a_manger: Marker3D = $Markers/SAM
+@onready var mrk_entree: Marker3D = $Markers/Entree
+@onready var mrk_local_technique: Marker3D = $Markers/LT
+@onready var mrk_cuisine: Marker3D = $Markers/Cuisine
+@onready var mrk_wc: Marker3D = $Markers/WC
+@onready var mrk_couloir_1: Marker3D = $Markers/C1
+@onready var mrk_couloir_2: Marker3D = $Markers/C2
+@onready var mrk_porte_droite: Marker3D = $Markers/PD
+@onready var mrk_porte_gauche: Marker3D = $Markers/PG
 
-@onready var n3d_porte_gauche: Node3D = $"../../Left_Door"
-@onready var n3d_porte_droite: Node3D = $"../../Right_Door"
-@onready var polar: Node3D = $"../../Polar"
+@onready var n3d_porte_gauche: Node3D = $"../Left_Door"
+@onready var n3d_porte_droite: Node3D = $"../Right_Door"
+@onready var polar: Node3D = $"../Polar"
+@onready var robot_wolky: Node3D = $wolky
 
 # chemin
 @onready var paths := { "position_marker_robots": {
@@ -48,7 +49,7 @@ extends Node3D
 
 @onready var objectif_attack_mrk: Array[Marker3D] = [mrk_porte_droite, mrk_porte_gauche]
 @onready var objectif_mouvement_mrk: Array[Marker3D] = [mrk_wc, mrk_scene, mrk_salle_de_jeu, mrk_salle_a_manger, mrk_entree, mrk_local_technique, mrk_cuisine]
-@onready var mrk_screamer: Marker3D = $"../Markers/BDS"
+@onready var mrk_screamer: Marker3D = $Markers/BDS
 @onready var timer_mouvement: Timer = $Timer_Mouvement
 @onready var timer_attack: Timer = $Timer_Attack
 
@@ -64,9 +65,6 @@ func _ready() -> void:
 	state = type_state.ATTACK
 	init_timer()
 	
-	if probability_moove > 1.0:
-		probability_moove=1.0
-		
 	init_placement_robot()
 	choose_moovement_and_generate_paths()
 
@@ -213,8 +211,8 @@ func get_door() -> Node3D:
 
 
 func moove(marker: Marker3D):
-	global_position = marker.global_position
-	rotation = marker.rotation
+	robot_wolky.global_position = marker.global_position
+	robot_wolky.rotation = marker.rotation
 	current_marker = marker
 
 func stop_activity():

@@ -3,7 +3,7 @@ extends Node3D
 @export var zone_camera_left_right := 4
 @export var max_rotation := 0.35
 @export var rotation_speed := 1.0
-@export var zone_display_camera := 10
+@export var zone_display_camera := 40
 @export var move_pos_pad_display_y := 1
 @export var move_speed_pad_display_y := 15
 @export var on_ready_id_camera_actif := 0
@@ -56,7 +56,7 @@ signal player_use_flash(camera: Camera3D)
 # autre
 var zone_active_display_camera: bool = true
 var pad_is_visible: bool = false
-var pad_pos_y := -1.0
+@onready var pad_pos_y := pad.position.y-1
 enum action_meter_temperature {UP, DOWN, NEUTRE, BREAK}
 var eletric_meter_is_break :bool = false
 var temperature_meter_is_break :bool = false
@@ -98,7 +98,6 @@ func connexion():
 	volt.volte_in_activity.connect(active_talki_walki)
 
 func init_pad():
-	pad.set_position(Vector3(0,-1,-0.5)) # position tablette
 	pad.tab_intercation.connect(_on_input_event_tab)
 	var new_mat: StandardMaterial3D = StandardMaterial3D.new()
 	var viewport_texture := subviewport.get_texture()

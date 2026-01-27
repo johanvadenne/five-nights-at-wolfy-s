@@ -1,19 +1,21 @@
-[gd_scene load_steps=27 format=3 uid="uid://beqf7yps70vgr"]
+[gd_scene load_steps=29 format=3 uid="uid://beqf7yps70vgr"]
 
 [ext_resource type="PackedScene" uid="uid://cf3knbp736jxp" path="res://3D/restaurant.fbx" id="1_34gxl"]
 [ext_resource type="Script" uid="uid://bieub7tvgedeh" path="res://script/restaurant.gd" id="1_rpdjg"]
 [ext_resource type="PackedScene" uid="uid://cgl4a6a2mopif" path="res://scene/ui_battery.tscn" id="3_nd5ki"]
 [ext_resource type="PackedScene" uid="uid://dvnmbypg4gw4o" path="res://scene/ui_Camera.tscn" id="4_bm66k"]
 [ext_resource type="PackedScene" uid="uid://drar65jmr6kar" path="res://scene/tablette.tscn" id="4_nd5ki"]
-[ext_resource type="PackedScene" uid="uid://bbr5lk7weuqwi" path="res://3D/robot.fbx" id="5_3l3ff"]
-[ext_resource type="Script" uid="uid://b4d6vfdcb6tvf" path="res://script/wolky.gd" id="6_laarl"]
 [ext_resource type="PackedScene" uid="uid://wsypmut0e27i" path="res://3D/wolky.fbx" id="6_op3tj"]
 [ext_resource type="PackedScene" uid="uid://d4kxlkb26uaqt" path="res://3D/porte_grille.fbx" id="7_irome"]
 [ext_resource type="Script" uid="uid://b3vptbh67k3mc" path="res://script/polar.gd" id="9_am8d0"]
+[ext_resource type="Script" uid="uid://b4d6vfdcb6tvf" path="res://script/wolky.gd" id="9_cc05c"]
 [ext_resource type="Script" uid="uid://c46lq87jkuuhw" path="res://script/door_button.gd" id="9_nd5ki"]
+[ext_resource type="PackedScene" uid="uid://148w0sbboqga" path="res://3D/Deery.fbx" id="11_3v1yq"]
 [ext_resource type="PackedScene" uid="uid://bxvbe8ijjuo44" path="res://3D/Polar.fbx" id="11_dqd5h"]
+[ext_resource type="Script" uid="uid://bqirnp83fgdtq" path="res://script/Deery.gd" id="11_hu0ma"]
 [ext_resource type="PackedScene" uid="uid://4m888ncmji0q" path="res://3D/burreau.fbx" id="11_s8rc8"]
 [ext_resource type="Script" uid="uid://biqamybj0ys8e" path="res://script/volte.gd" id="13_cc05c"]
+[ext_resource type="PackedScene" uid="uid://bhmwsixn7r574" path="res://3D/Volt.fbx" id="14_cc05c"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_nd5ki"]
 size = Vector3(1.995, 0.001, 2.145)
@@ -137,7 +139,7 @@ transform = Transform3D(0.9653861, 0, -0.2608252, 0, 1, 0, 0.2608252, 0, 0.96538
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.759, 1.6, 11.646)
 
 [node name="Tablette" parent="Camera3D_player" instance=ExtResource("4_nd5ki")]
-transform = Transform3D(-2.360415e-08, 0, -0.54, 0, 0.54, 0, 0.54, 0, -2.360415e-08, 0, 0, -1.068243)
+transform = Transform3D(-2.360415e-08, 0, -0.54, 0, 0.54, 0, 0.54, 0, -2.360415e-08, 0, 0.016759634, -0.44792366)
 
 [node name="Left_Door" parent="." instance=ExtResource("7_irome")]
 transform = Transform3D(0.755, 0, 0, 0, 0.56, 0, 0, 0, 0.755, -2.3379436, 0.042319298, 9.707157)
@@ -208,6 +210,7 @@ text = "-00°"
 label_settings = SubResource("LabelSettings_am8d0")
 
 [node name="Wolky" type="Node3D" parent="."]
+script = ExtResource("9_cc05c")
 
 [node name="Markers" type="Node3D" parent="Wolky"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00029993057, 0, 0.00029945374)
@@ -248,16 +251,67 @@ transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.2588
 [node name="WC" type="Marker3D" parent="Wolky/Markers"]
 transform = Transform3D(0.9807444, 0, 0.19529569, 0, 1, 0, -0.19529569, 0, 0.9807444, 3.104065, 0, -1.0013123)
 
-[node name="wolky" parent="Wolky" instance=ExtResource("6_op3tj")]
-transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 1.07, 0, -12.277)
-script = ExtResource("6_laarl")
-
-[node name="Timer_Mouvement" type="Timer" parent="Wolky/wolky"]
+[node name="Timer_Mouvement" type="Timer" parent="Wolky"]
 wait_time = 3.0
 autostart = true
 
-[node name="Timer_Attack" type="Timer" parent="Wolky/wolky"]
+[node name="Timer_Attack" type="Timer" parent="Wolky"]
 autostart = true
+
+[node name="wolky" parent="Wolky" instance=ExtResource("6_op3tj")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 1.07, 0, -12.277)
+
+[node name="Deery" type="Node3D" parent="."]
+script = ExtResource("11_hu0ma")
+
+[node name="Markers" type="Node3D" parent="Deery"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00029993057, 0, 0.00029945374)
+
+[node name="Scene" type="Marker3D" parent="Deery/Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1195681, 0, -12.078427)
+
+[node name="SDJ" type="Marker3D" parent="Deery/Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.454079, 0, -9.676743)
+
+[node name="SAM" type="Marker3D" parent="Deery/Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2178307, 0, -4.935753)
+
+[node name="Entree" type="Marker3D" parent="Deery/Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.751089, 0, -10.603569)
+
+[node name="LT" type="Marker3D" parent="Deery/Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.552347, 0, 2.0814476)
+
+[node name="Cuisine" type="Marker3D" parent="Deery/Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.197086, 0, 0.6231842)
+
+[node name="C1" type="Marker3D" parent="Deery/Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.184227, 0, 3.4663043)
+
+[node name="C2" type="Marker3D" parent="Deery/Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.655033, 0, 4.5696054)
+
+[node name="PD" type="Marker3D" parent="Deery/Markers"]
+transform = Transform3D(0.25881907, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, 0.25881907, 4.669367, 0, 9.22826)
+
+[node name="BDS" type="Marker3D" parent="Deery/Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7614045, 0, 10.023757)
+
+[node name="PG" type="Marker3D" parent="Deery/Markers"]
+transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, -3.2098546, 0, 9.24003)
+
+[node name="WC" type="Marker3D" parent="Deery/Markers"]
+transform = Transform3D(0.9807444, 0, 0.19529569, 0, 1, 0, -0.19529569, 0, 0.9807444, 2.0568466, 0, -1.0013123)
+
+[node name="Timer_Mouvement" type="Timer" parent="Deery"]
+wait_time = 3.0
+autostart = true
+
+[node name="Timer_Attack" type="Timer" parent="Deery"]
+autostart = true
+
+[node name="Deery" parent="Deery" instance=ExtResource("11_3v1yq")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 0, -12.469191)
 
 [node name="Polar" type="Node3D" parent="."]
 script = ExtResource("9_am8d0")
@@ -293,10 +347,11 @@ one_shot = true
 one_shot = true
 
 [node name="Volt" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.752852, 0, 3.907446)
 script = ExtResource("13_cc05c")
 
-[node name="robot" parent="Volt" instance=ExtResource("5_3l3ff")]
-transform = Transform3D(-0.47345772, 0, -0.10517985, 0, 0.485, 0, 0.10517985, 0, -0.47345772, 12.02214, 0, 3.9558182)
+[node name="Volt" parent="Volt" instance=ExtResource("14_cc05c")]
+transform = Transform3D(-0.46956626, 0, -0.23480311, 0, 0.5249999, 0, 0.23480311, 0, -0.46956626, 0, 0, 0)
 
 [node name="Timer_activity" type="Timer" parent="Volt"]
 one_shot = true
@@ -304,14 +359,16 @@ one_shot = true
 [node name="Markers" type="Node3D" parent="Volt"]
 
 [node name="Base" type="Marker3D" parent="Volt/Markers"]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12.131949, 0, 4.2056656)
+transform = Transform3D(-0.9665151, 0, -0.2566099, 0, 1, 0, 0.2566099, 0, -0.9665151, -0.40064144, 0, -0.3962574)
 
 [connection signal="input_event" from="Node3D_door_button_left_door/Button_porte_gauche/StaticBody3D" to="Left_Door" method="_on_static_body_3d_input_event"]
 [connection signal="input_event" from="Node3D_door_button_right_door/Button_porte_right/StaticBody3D" to="Right_Door" method="_on_static_body_3d_input_event"]
 [connection signal="input_event" from="Control_Temperature_Meter/up/up" to="." method="_input_event_up_degre"]
 [connection signal="input_event" from="Control_Temperature_Meter/down/down" to="." method="_input_event_down_degre"]
-[connection signal="timeout" from="Wolky/wolky/Timer_Mouvement" to="Wolky/wolky" method="_on_timer_mouvement_timeout"]
-[connection signal="timeout" from="Wolky/wolky/Timer_Attack" to="Wolky/wolky" method="_on_timer_attack_timeout"]
+[connection signal="timeout" from="Wolky/Timer_Mouvement" to="Wolky" method="_on_timer_mouvement_timeout"]
+[connection signal="timeout" from="Wolky/Timer_Attack" to="Wolky" method="_on_timer_attack_timeout"]
+[connection signal="timeout" from="Deery/Timer_Mouvement" to="Deery" method="_on_timer_mouvement_timeout"]
+[connection signal="timeout" from="Deery/Timer_Attack" to="Deery" method="_on_timer_attack_timeout"]
 [connection signal="timeout" from="Polar/Polar/Timer_changement_state" to="Polar" method="_on_timer_changement_state_timeout"]
 [connection signal="timeout" from="Polar/Polar/Timer_Mouvevement" to="Polar" method="_on_timer_mouvevement_timeout"]
 [connection signal="timeout" from="Volt/Timer_activity" to="Volt" method="_on_timer_activity_timeout"]

@@ -1,7 +1,7 @@
 extends Node3D
 
 @onready var restaurant: Node3D = $".."
-@onready var robot_volte: Node3D = $robot
+@onready var robot_volte: Node3D = $Volt
 @onready var timer_activity: Timer = $Timer_activity
 @onready var base: Marker3D = $Markers/Base
 
@@ -60,7 +60,7 @@ func moove_marker(marker: Marker3D):
 	
 func moove_camera(camera: Camera3D, is_visible: bool):
 	var z = -camera.global_transform.basis.z * 1
-	var y = Vector3(0, -1.3, 0)
+	var y = Vector3(0, -0.8, 0)
 	var position_final = camera.global_position + z + y
 	robot_volte.global_position = position_final
 	robot_volte.rotation = camera.rotation - Vector3(0,0,0)

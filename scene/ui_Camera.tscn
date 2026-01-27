@@ -15,7 +15,7 @@ grow_vertical = 2
 script = ExtResource("1_bf661")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(1371, 656)
+position = Vector2(1371, 612)
 scale = Vector2(1.175, 1.175)
 texture = ExtResource("1_i8sso")
 
